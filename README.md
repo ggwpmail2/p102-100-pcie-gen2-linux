@@ -110,6 +110,12 @@ context 4k and 32k): Gen1 x4 → Gen2 x4 gives **prefill 205 → 318 t/s (4k)** 
 **6.8 → 9.0 t/s (32k)**. Full table, setup and raw JSON:
 [`results/2026-12-22-qwen4-q4-gen1-vs-gen2.md`](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md).
 
+llama.cpp (`1e98336`, sm_61, Qwen4 GSQ-RCO IQ3_XXS, `-ncmoe 24`):
+Gen1 → Gen2 prefill 4k **145 → 253 t/s**, 32k **143 → 234 t/s**; decode
+**23–25 t/s** (Gen1/Gen2 difference only ~5–7% because experts are computed
+locally, not streamed over PCIe):
+[`results/2026-12-22-llama-cpp-gen1-vs-gen2.md`](results/2026-12-22-llama-cpp-gen1-vs-gen2.md).
+
 ## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
 We investigated Gen3 support; it is **not achievable** on this card/host without
