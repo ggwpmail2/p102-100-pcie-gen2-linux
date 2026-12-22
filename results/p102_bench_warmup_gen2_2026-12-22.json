@@ -1,0 +1,92 @@
+{
+  "label": "gen2",
+  "model": "qwen4-q4",
+  "port": 8090,
+  "ts": "2026-12-22 15:38:59",
+  "results": [
+    {
+      "name": "decode_short",
+      "wall_s": 41.18,
+      "prompt_n": 51,
+      "prompt_per_second": 10.5,
+      "predicted_n": 300,
+      "predicted_per_second": 8.2,
+      "draft_n": 39,
+      "draft_n_accepted": 10,
+      "usage": {
+        "completion_tokens": 300,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 351
+      }
+    },
+    {
+      "name": "prefill_2k",
+      "wall_s": 14.28,
+      "prompt_n": 3608,
+      "prompt_per_second": 265.2,
+      "predicted_n": 6,
+      "predicted_per_second": 7.5,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "usage": {
+        "completion_tokens": 6,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 3608,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 3614
+      }
+    },
+    {
+      "name": "prefill_8k",
+      "wall_s": 27.93,
+      "prompt_n": 15201,
+      "prompt_per_second": 554.5,
+      "predicted_n": 5,
+      "predicted_per_second": 7.8,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "usage": {
+        "completion_tokens": 5,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 15201,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 15206
+      }
+    },
+    {
+      "name": "decode_ctx2k",
+      "wall_s": 46.68,
+      "prompt_n": 3634,
+      "prompt_per_second": 276.2,
+      "predicted_n": 300,
+      "predicted_per_second": 8.9,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "usage": {
+        "completion_tokens": 300,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 3634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 3934
+      }
+    }
+  ]
+}

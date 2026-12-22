@@ -1,0 +1,120 @@
+{
+  "label": "gen1",
+  "model": "qwen4-q4",
+  "port": 8090,
+  "W4": 3450,
+  "W32": 27500,
+  "ts": "2026-12-22 15:48:42",
+  "results": [
+    {
+      "name": "decode_short",
+      "wall_s": 47.31,
+      "prompt_n": 51,
+      "prompt_per_second": 5.3,
+      "predicted_n": 200,
+      "predicted_per_second": 5.3,
+      "draft_n": 54,
+      "draft_n_accepted": 29,
+      "cache_n": 0,
+      "usage": {
+        "completion_tokens": 200,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 251
+      }
+    },
+    {
+      "name": "prefill_4k",
+      "wall_s": 20.17,
+      "prompt_n": 3969,
+      "prompt_per_second": 204.6,
+      "predicted_n": 5,
+      "predicted_per_second": 5.2,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "cache_n": 0,
+      "usage": {
+        "completion_tokens": 5,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 3969,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 3974
+      }
+    },
+    {
+      "name": "decode_4k",
+      "wall_s": 42.31,
+      "prompt_n": 652,
+      "prompt_per_second": 54.0,
+      "predicted_n": 200,
+      "predicted_per_second": 6.6,
+      "draft_n": 19,
+      "draft_n_accepted": 17,
+      "cache_n": 3328,
+      "usage": {
+        "completion_tokens": 200,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 3980,
+        "prompt_tokens_details": {
+          "cached_tokens": 3328
+        },
+        "total_tokens": 4180
+      }
+    },
+    {
+      "name": "prefill_32k",
+      "wall_s": 67.21,
+      "prompt_n": 31254,
+      "prompt_per_second": 474.0,
+      "predicted_n": 4,
+      "predicted_per_second": 2.4,
+      "draft_n": 6,
+      "draft_n_accepted": 1,
+      "cache_n": 0,
+      "usage": {
+        "completion_tokens": 4,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 31254,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 31258
+      }
+    },
+    {
+      "name": "decode_32k",
+      "wall_s": 41.27,
+      "prompt_n": 545,
+      "prompt_per_second": 46.1,
+      "predicted_n": 200,
+      "predicted_per_second": 6.8,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "cache_n": 30720,
+      "usage": {
+        "completion_tokens": 200,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 31265,
+        "prompt_tokens_details": {
+          "cached_tokens": 30720
+        },
+        "total_tokens": 31465
+      }
+    }
+  ]
+}

@@ -102,7 +102,15 @@ sudo reboot
 - Repeated failed driver reloads can leave the endpoint stuck in a
   "declared Gen1" state; a full host reboot restores it.
 
-## PCIe Gen3 (8.0 GT/s) — not possible
+## Measurements
+
+Qwen4-35B-A3B UD-Q4_K_M (ninfer, 10 GB P102, 14 GiB experts in host RAM,
+context 4k and 32k): Gen1 x4 → Gen2 x4 gives **prefill 205 → 318 t/s (4k)** and
+**474 → 610 t/s (32k)**, **decode 5.3 → 8.4 t/s (short)**, **6.6 → 9.6 t/s (4k)**,
+**6.8 → 9.0 t/s (32k)**. Full table, setup and raw JSON:
+[`results/2026-12-22-qwen4-q4-gen1-vs-gen2.md`](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md).
+
+## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
 We investigated Gen3 support; it is **not achievable** on this card/host without
 hardware-level fuse modification (not attempted, would risk the card):
@@ -119,9 +127,19 @@ hardware-level fuse modification (not attempted, would risk the card):
   [p104-unlock-v3 Gen3 section](https://github.com/skbskhud/p104-unlock-v3).
 - Reading the P102 fuse window (`0x21580` etc.) returns `1`, consistent with
   Gen3 disabled at fuse level.
-
-So Gen2 x4 is the practical ceiling; the only theoretical Gen3 path is
-physical fuse/OTP tampering (not software).
+- **Correction / newer Turing research:** [Cyridd/cmpunlocker](https://github.com/Cyridd/cmpunlocker) achieved **volatile Gen3 x16 on
+  CMP 40HX (TU106, 8.0 GT/s)** without programming fuses, by clearing the
+  _fuse-shadow_ registers before the driver loads (`EN_SW_OVERRIDE=1`,
+  `DEBUGCTRL` + `CMD_SENSE_CTRL` Row-0 re-sense, then zeroing
+  `OPT_PCIE_BOOT_GEN3_DISABLE` `0x021580`, `OPT_PCIE_BOOT_GEN23_DISABLE`
+  `0x02157c`, `OPT_DISABLE_GEN3_SPEED` `0x021250`, opening the PLM gates and
+  applying the Gen3 XVE/XP3G policy). This is Turing-specific (SEC2/GSP,
+  `EN_SW_OVERRIDE`/Row-0 shadow latches); GP10x/P104 tests did not find a host
+  write path, and it has not been ported to P102/GP102. On our host the slot
+  root port is also capped at 5 GT/s, so Gen3 would additionally require a
+  Gen3-capable slot (`00:01.0` is 8 GT/s x4). Until someone ports the
+  fuse-shadow sequence to GP102 and tests it in an 8 GT/s slot, Gen2 x4 is the
+  ceiling. Consider this an open research item, not a proven impossibility.
 
 ## Credits
 
@@ -134,5 +152,7 @@ physical fuse/OTP tampering (not software).
 - [skbskhud/p104-unlock-v3](https://github.com/skbskhud/p104-unlock-v3) — Gen3 fuse findings.
 - [dartraiden/NVIDIA-patcher](https://github.com/dartraiden/NVIDIA-patcher)
   — driver patch for the P1xx mining cards.
+- [Cyridd/cmpunlocker](https://github.com/Cyridd/cmpunlocker) — Turing
+  (CMP 40HX) volatile Gen3 fuse-shadow override discovery (see Gen3 section).
 
 License: GPL-2.0 (see `LICENSE`).
