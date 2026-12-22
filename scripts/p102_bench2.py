@@ -29,9 +29,11 @@ def ask(name, prompt, max_tokens, temperature=0.0, thinking=False):
         "temperature": temperature,
         "chat_template_kwargs": {"enable_thinking": thinking},
     }
-    req = urllib.request.Request(
-        url, json.dumps(body).encode(), {"Content-Type": "application/json"}
-    )
+    headers = {"Content-Type": "application/json"}
+    key = os.environ.get("KEY")
+    if key:
+        headers["Authorization"] = "Bearer " + key
+    req = urllib.request.Request(url, json.dumps(body).encode(), headers)
     t0 = time.time()
     try:
         resp = json.load(urllib.request.urlopen(req, timeout=1800))

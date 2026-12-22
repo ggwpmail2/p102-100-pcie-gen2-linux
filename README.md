@@ -116,6 +116,12 @@ Gen1 → Gen2 prefill 4k **145 → 253 t/s**, 32k **143 → 234 t/s**; decode
 locally, not streamed over PCIe):
 [`results/2026-12-22-llama-cpp-gen1-vs-gen2.md`](results/2026-12-22-llama-cpp-gen1-vs-gen2.md).
 
+Strata (`0.1.79`, sm_61, Qwen4-35B-A3B Compact 11.49 GB + PLE-Q4, Gen2 x4):
+prefill 4k **43.6 t/s**, 32k **47.3 t/s**; decode **3.8–5.3 t/s**. On 10 GB
+~28% experts live in host RAM and the CUDA CPU-expert path is single-threaded
+(RDNA23 pool is HIP-only):
+[`results/2026-12-22-strata-compact-gen2.md`](results/2026-12-22-strata-compact-gen2.md).
+
 ## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
 We investigated Gen3 support; it is **not achievable** on this card/host without
