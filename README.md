@@ -147,6 +147,16 @@ cap: prefill **370.0 t/s**, decode **47.8 t/s** (MTP 86/113), VRAM 7.2/7.7 GiB. 
 [`results/2026-12-23-strata-compact-2gpu.md`](results/2026-12-23-strata-compact-2gpu.md),
 [`results/2026-12-23-strata-compact-2gpu-128k.md`](results/2026-12-23-strata-compact-2gpu-128k.md).
 
+**Swift 1.5 Qwen3.8-27B (dense, GSQ-RCO IQ3_S, llama.cpp sm_61):** default
+layer split — prefill 4k **375.8 t/s**, 32k **338.5 t/s**; decode
+**15.0 / 14.6 / 12.5 t/s** (short / 4k / 32k); `-sm tensor` — prefill
+**301.7 / 254.4 t/s**, decode **22.6 / 22.0 / 18.4 t/s** (decode ~1.5× faster,
+prefill 20–25% slower over PCIe Gen2 x4 with no P2P). The `-mtp` file gives no
+gain (llama.cpp ignores the MTP head). Note: after idle the P102 memory clock
+can sit at 405 MHz (decode ~3 t/s) until sustained load ramps both cards to
+5508 MHz; all numbers above are warm. See
+[`results/2026-12-24-swift15-27b-llamacpp.md`](results/2026-12-24-swift15-27b-llamacpp.md).
+
 ## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
 We investigated Gen3 support; it is **not achievable** on this card/host without
