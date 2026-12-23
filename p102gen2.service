@@ -1,0 +1,22 @@
+[Unit]
+Description=Push NVIDIA P102-100 PCIe links to Gen2 (kretprobe on nv_pci_probe)
+After=systemd-modules-load.service nvidia-persistenced.service
+Before=pve-guests.service lxc.service
+StartLimitBurst=3
+StartLimitIntervalSec=60
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/sh -c "systemctl stop nvidia-persistenced.service 2>/dev/null || true"
+ExecStartPre=/sbin/modprobe nvidia
+ExecStartPre=/sbin/modprobe nvidia_uvm
+ExecStartPre=/bin/sh -c "/sbin/rmmod p102gen2kr 2>/dev/null || true"
+ExecStart=/sbin/modprobe p102gen2kr
+ExecStart=/bin/sh -c "bdfs=$(lspci -Dn | awk '/10de:1b07/ {print $1}'); [ -n \"$bdfs\" ] || exit 1; for b in $bdfs; do echo $b > /sys/bus/pci/drivers/nvidia/unbind; done; sleep 1; for b in $bdfs; do echo $b > /sys/bus/pci/drivers/nvidia/bind; done; sleep 1"
+ExecStartPost=/bin/sh -c "for b in $(lspci -Dn | awk '/10de:1b07/ {print $1}'); do grep -q '5.0 GT/s' /sys/bus/pci/devices/$b/current_link_speed || logger -t p102gen2 WARN $b link not Gen2; done"
+ExecStartPost=/bin/sh -c "systemctl start --no-block nvidia-persistenced.service 2>/dev/null || true"
+ExecStop=/sbin/rmmod p102gen2kr
+
+[Install]
+WantedBy=multi-user.target

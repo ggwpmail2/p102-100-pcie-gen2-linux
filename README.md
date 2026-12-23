@@ -36,7 +36,8 @@ Two pieces, both required:
    and, at probe return, applies the P102 register recipe from KODAMA's P102 tool
    through kernel `ioremap`/`writel`, sets `LNKCTL2` target speed to 5 GT/s on
    endpoint and root port, and triggers a retrain. A 200 ms guard loop is kept as
-   a safety net.
+   a safety net. The module handles **all `10de:1b07` devices** (up to 8) with
+   per-card guard state; each probe return pushes every currently bound card.
 
 Register recipe (P102, via BAR0, volatile only — nothing is written to VBIOS/fuses):
 
@@ -55,8 +56,9 @@ Then endpoint + upstream root port `LNKCTL2.TLS = 2`, root port `LNKCTL.RL` retr
 
 `systemd/p102gen2.service` runs at boot before `pve-guests.service` / `lxc.service`:
 it temporarily stops `nvidia-persistenced`, loads the module, does `unbind`/`bind`
-of the GPU (this triggers `nv_pci_probe` → kretprobe → push), then starts
-`nvidia-persistenced` again.
+of every P102-100 GPU found (this triggers `nv_pci_probe` → kretprobe → push),
+then starts `nvidia-persistenced` again. Verify every card's link speed after
+boot; the unit logs a warning for any card not at `5.0 GT/s`.
 
 ## Install
 
@@ -71,9 +73,12 @@ sudo reboot
 Verify:
 
 ```bash
-cat /sys/bus/pci/devices/0000:03:00.0/current_link_speed   # 5.0 GT/s PCIe
-cat /sys/bus/pci/devices/0000:03:00.0/current_link_width   # 4
-lspci -s 0000:03:00.0 -vv | grep -E 'LnkSta:|LnkCtl2:'
+for b in $(lspci -Dn | awk '/10de:1b07/ {print $1}'); do
+  echo -n "$b "
+  cat /sys/bus/pci/devices/$b/current_link_speed    # expect 5.0 GT/s PCIe
+  cat /sys/bus/pci/devices/$b/current_link_width    # expect 4
+  lspci -s $b -vv | grep -E 'LnkSta:|LnkCtl2:'
+done
 dmesg | grep p102gen2kr
 ```
 
@@ -121,6 +126,16 @@ prefill 4k **43.6 t/s**, 32k **47.3 t/s**; decode **3.8–5.3 t/s**. On 10 GB
 ~28% experts live in host RAM and the CUDA CPU-expert path is single-threaded
 (RDNA23 pool is HIP-only):
 [`results/2026-12-22-strata-compact-gen2.md`](results/2026-12-22-strata-compact-gen2.md).
+
+**Dual P102-100 (2 × 10 GB, both Gen2 x4):** 2-card benchmarks on the same
+prompts (Qwen4, 4k/32k):
+llama.cpp all experts on GPU (`-ngl 99`, no `-ncmoe`, layer split over both
+cards) — prefill 4k **1,199.9 t/s**, 32k **958.8 t/s**; decode
+**50.1 / 48.2 / 41.4 t/s** (short / 4k / 32k); ninfer `--devices 0,1` 2 stages
+with 8 GB host experts + 13.9 GiB GPU expert cache — prefill 4k **439.9 t/s**,
+32k **786.7 t/s**; decode **14.5 / 19.7 / 21.1 t/s**. Setup, multi-GPU unlock
+notes and raw JSON:
+[`results/2026-12-23-dual-p102-2gpu.md`](results/2026-12-23-dual-p102-2gpu.md).
 
 ## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
