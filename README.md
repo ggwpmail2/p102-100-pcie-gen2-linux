@@ -138,7 +138,8 @@ with 8 GB host experts + 13.9 GiB GPU expert cache — prefill 4k **439.9 t/s**,
 prefill **293.7 / 485.2 t/s**; decode **49.4 / 49.5 / 49.1 t/s**. At
 **128k context** (`--max-context 131072`, 127,214-token prompt): prefill
 **314.9 t/s**, decode **44.1 t/s** (MTP 79/121), VRAM 8.3/7.5 GiB, 100%
-experts resident. Setup, multi-GPU unlock notes and raw JSON:
+experts resident; with `--prefill 8192` at the same 128k context and 200 W
+cap: prefill **370.0 t/s**, decode **47.8 t/s** (MTP 86/113), VRAM 7.2/7.7 GiB. Setup, multi-GPU unlock notes and raw JSON:
 [`results/2026-12-23-dual-p102-2gpu.md`](results/2026-12-23-dual-p102-2gpu.md),
 [`results/2026-12-23-strata-compact-2gpu.md`](results/2026-12-23-strata-compact-2gpu.md),
 [`results/2026-12-23-strata-compact-2gpu-128k.md`](results/2026-12-23-strata-compact-2gpu-128k.md).

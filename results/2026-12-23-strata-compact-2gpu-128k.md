@@ -33,6 +33,29 @@ only `--max-context` raised from 32768 to **131072**
 - Versus 4k on the same build: prefill 293.7 → **314.9 t/s** (longer prompt
   amortizes chunk startup), decode 49.5 → **44.1 t/s**.
 
+## `--prefill 8192` vs `--prefill 4096` (128k, same config/port)
+
+Config `/root/dev/Strata/strata-qwen4-compact-2gpu-128k-p8192.json`
+(`--prefill 8192`, `--max-context 131072`; run with the host power cap at
+**200 W per card**, `nvidia-smi` showed `power.limit 200.00 W`).
+Raw JSON: [`p102_bench128k_strata2gpu_p8192_2026-12-23.json`](p102_bench128k_strata2gpu_p8192_2026-12-23.json).
+
+| Scenario                       |     `--prefill 4096` |     **`--prefill 8192`** |                      change |
+| ------------------------------ | -------------------: | -----------------------: | --------------------------: |
+| **prefill 128k** (127,214 tok) |  314.9 t/s (404.3 s) |  **370.0 t/s (344.1 s)** |                  **+17.5%** |
+| **decode 128k** (200 tok)      |             44.1 t/s |             **47.8 t/s** |                   **+8.4%** |
+| MTP accepted at 128k           |               79/121 |        **86/113** (~76%) |                     +6.5 pt |
+| warmup 16k (cold first long)   |            169.5 t/s |                150.3 t/s | -11% (cold noise/power cap) |
+| VRAM at ready (GPU0 / GPU1)    |    8,369 / 7,615 MiB |    **7,233 / 7,705 MiB** |               GPU0 -1.1 GiB |
+| experts resident               | 10,240/10,240 (100%) | **10,240/10,240 (100%)** |                        same |
+
+`--prefill 8192` fits without evicting experts and is faster on 128k prefill
+(+17.5%) and decode (+8.4%). It uses _less_ VRAM on GPU0 than the 4096
+config because the prompt buffers are not statically reserved the same way;
+free VRAM is ~3.0/2.5 GiB, and the model is already 100% resident, so there
+is no further weight data to load. Larger chunks (`auto:16384`/`auto:32768`)
+and `--prefill-pipe` are untested.
+
 ## How the 128k KV fits
 
 Qwen4-Compact uses hybrid GDN/SSM layers plus a small set of QSA attention

@@ -1,0 +1,76 @@
+{
+  "label": "strata2gpu_p8192",
+  "model": "qwen4-35b-a3b-compact",
+  "port": 8095,
+  "W128": 112000,
+  "WARM": 14000,
+  "ts": "2026-12-23 15:53:43",
+  "results": [
+    {
+      "name": "warmup_16k",
+      "wall_s": 106.51,
+      "prompt_n": 15917,
+      "prompt_per_second": 150.3,
+      "predicted_n": 3,
+      "predicted_per_second": 5.2,
+      "draft_n": 2,
+      "draft_n_accepted": 0,
+      "cache_n": 0,
+      "usage": {
+        "prompt_tokens": 15917,
+        "completion_tokens": 3,
+        "total_tokens": 15920,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "prefill_128k",
+      "wall_s": 344.06,
+      "prompt_n": 127214,
+      "prompt_per_second": 370.0,
+      "predicted_n": 5,
+      "predicted_per_second": 51.3,
+      "draft_n": 2,
+      "draft_n_accepted": 2,
+      "cache_n": 0,
+      "usage": {
+        "prompt_tokens": 127214,
+        "completion_tokens": 5,
+        "total_tokens": 127219,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "decode_128k",
+      "wall_s": 52.2,
+      "prompt_n": 12537,
+      "prompt_per_second": 261.8,
+      "predicted_n": 200,
+      "predicted_per_second": 47.8,
+      "draft_n": 113,
+      "draft_n_accepted": 86,
+      "cache_n": 114688,
+      "usage": {
+        "prompt_tokens": 127225,
+        "completion_tokens": 200,
+        "total_tokens": 127425,
+        "prompt_tokens_details": {
+          "cached_tokens": 114688
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}
