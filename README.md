@@ -147,6 +147,15 @@ cap: prefill **370.0 t/s**, decode **47.8 t/s** (MTP 86/113), VRAM 7.2/7.7 GiB. 
 [`results/2026-12-23-strata-compact-2gpu.md`](results/2026-12-23-strata-compact-2gpu.md),
 [`results/2026-12-23-strata-compact-2gpu-128k.md`](results/2026-12-23-strata-compact-2gpu-128k.md).
 
+**Strata sm_61 turbo + Q4S prefill DP4A (2026-12-24):** separate
+`/root/dev/Strata-sm61-turbo` build (forked sm_61 DP4A dense/GDN/QSA patch +
+new Q4S expert prefill DP4A): prefill 4k **460.6 t/s**, 32k **799.4 t/s**
+(clean baseline 285.7 / 474.4; +61% / +69%); 128k `--prefill 8192`
+**809.0 t/s** (baseline 370.0, +119%); decode ~50 / 47 t/s (unchanged).
+Q4S DP4A prefill is opt-in (`STRATA_Q4S_PREFILL_DP4A=1`) and not bit-exact
+(int8 activations per 64). Details and raw JSON:
+[`results/2026-12-24-strata-sm61-turbo-q4sdp4a.md`](results/2026-12-24-strata-sm61-turbo-q4sdp4a.md).
+
 **Swift 1.5 Qwen3.8-27B (dense, GSQ-RCO IQ3_S, llama.cpp sm_61):** default
 layer split — prefill 4k **375.8 t/s**, 32k **338.5 t/s**; decode
 **15.0 / 14.6 / 12.5 t/s** (short / 4k / 32k); `-sm tensor` — prefill

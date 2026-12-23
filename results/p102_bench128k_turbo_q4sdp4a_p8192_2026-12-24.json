@@ -1,0 +1,76 @@
+{
+  "label": "turbo_q4sdp4a_p8192_2026-12-24",
+  "model": "qwen4-35b-a3b-compact",
+  "port": 8095,
+  "W128": 112000,
+  "WARM": 14000,
+  "ts": "2026-12-23 19:10:30",
+  "results": [
+    {
+      "name": "warmup_16k",
+      "wall_s": 36.63,
+      "prompt_n": 15917,
+      "prompt_per_second": 435.4,
+      "predicted_n": 3,
+      "predicted_per_second": 52.5,
+      "draft_n": 1,
+      "draft_n_accepted": 1,
+      "cache_n": 0,
+      "usage": {
+        "prompt_tokens": 15917,
+        "completion_tokens": 3,
+        "total_tokens": 15920,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "prefill_128k",
+      "wall_s": 157.43,
+      "prompt_n": 127214,
+      "prompt_per_second": 809.0,
+      "predicted_n": 3,
+      "predicted_per_second": 49.3,
+      "draft_n": 1,
+      "draft_n_accepted": 1,
+      "cache_n": 0,
+      "usage": {
+        "prompt_tokens": 127214,
+        "completion_tokens": 3,
+        "total_tokens": 127217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "decode_128k",
+      "wall_s": 32.6,
+      "prompt_n": 12537,
+      "prompt_per_second": 444.8,
+      "predicted_n": 200,
+      "predicted_per_second": 46.6,
+      "draft_n": 116,
+      "draft_n_accepted": 83,
+      "cache_n": 114688,
+      "usage": {
+        "prompt_tokens": 127225,
+        "completion_tokens": 200,
+        "total_tokens": 127425,
+        "prompt_tokens_details": {
+          "cached_tokens": 114688
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

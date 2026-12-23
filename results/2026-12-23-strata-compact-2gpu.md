@@ -107,3 +107,13 @@ likely due to fp16 prompt path on sm_61 / cross-GPU hand-off.
   (`build-strata-sm61`, `main/compact`, config) are kept on CT100
   (`/root/dev/Strata`, `/root/models-strata-qwen4`); CT100 free space 42 GB
   after conversion (was 47 GB).
+
+## Update 2026-12-24: sm_61 turbo + Q4S prefill DP4A
+
+A separate sm_61 build (`/root/dev/Strata-sm61-turbo`, forward-ported fork turbo
+patch + new Q4S prefill DP4A path) improves the 4k/32k prefill to
+**460.6 / 799.4 t/s** (same-day clean baseline 285.7 / 474.4 t/s, +61% / +69%);
+decode stays ~49-51 t/s. See
+[`2026-12-24-strata-sm61-turbo-q4sdp4a.md`](2026-12-24-strata-sm61-turbo-q4sdp4a.md)
+and [`p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json`](p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json).
+Baseline build and configs are unchanged.

@@ -73,3 +73,12 @@ utilization. The only ways to consume the spare VRAM would be a larger
 `--prefill` chunk (4096 → 8192; GPU0 only has 1.7 GiB free, would need a lower
 `--vram-reserve-mib` / might evict experts) or fp16 KV (more VRAM for small
 gain in precision, slower), not more experts. Not changed in this run.
+
+## Update 2026-12-24: sm_61 turbo + Q4S prefill DP4A
+
+With the separate sm_61 turbo + Q4S prefill DP4A build and `--prefill 8192`,
+fresh 127,214-token prefill is **809.0 t/s** (baseline 370.0 t/s, +119%, wall
+157.4 s vs 344.1 s); decode 128k 46.6 t/s (baseline 47.8). See
+[`2026-12-24-strata-sm61-turbo-q4sdp4a.md`](2026-12-24-strata-sm61-turbo-q4sdp4a.md)
+and [`p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json`](p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json).
+Baseline build and configs are unchanged.
