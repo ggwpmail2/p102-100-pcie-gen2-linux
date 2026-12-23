@@ -133,9 +133,12 @@ llama.cpp all experts on GPU (`-ngl 99`, no `-ncmoe`, layer split over both
 cards) — prefill 4k **1,199.9 t/s**, 32k **958.8 t/s**; decode
 **50.1 / 48.2 / 41.4 t/s** (short / 4k / 32k); ninfer `--devices 0,1` 2 stages
 with 8 GB host experts + 13.9 GiB GPU expert cache — prefill 4k **439.9 t/s**,
-32k **786.7 t/s**; decode **14.5 / 19.7 / 21.1 t/s**. Setup, multi-GPU unlock
-notes and raw JSON:
-[`results/2026-12-23-dual-p102-2gpu.md`](results/2026-12-23-dual-p102-2gpu.md).
+32k **786.7 t/s**; decode **14.5 / 19.7 / 21.1 t/s**; Strata main engine sm_61
+(q4_lite geometry, `--layer-split auto`, 100% experts resident on GPU) —
+prefill **293.7 / 485.2 t/s**; decode **49.4 / 49.5 / 49.1 t/s**. Setup,
+multi-GPU unlock notes and raw JSON:
+[`results/2026-12-23-dual-p102-2gpu.md`](results/2026-12-23-dual-p102-2gpu.md),
+[`results/2026-12-23-strata-compact-2gpu.md`](results/2026-12-23-strata-compact-2gpu.md).
 
 ## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
