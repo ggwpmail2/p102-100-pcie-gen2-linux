@@ -1,14 +1,15 @@
 #!/bin/bash
 # P102-100 PCIe Gen2 unlock installer (NVIDIA proprietary driver, Linux).
 # Tested: NVIDIA 580.196.07, kernel 7.0.14-25-pve (Proxmox 9.2.2), P102-100 10GB.
+# Supports one or more P102-100 cards (all 10de:1b07 devices on the host).
 set -euo pipefail
 
 [[ ${EUID} -eq 0 ]] || { echo "run as root"; exit 1; }
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 KVER="$(uname -r)"
-BDF="${BDF:-$(lspci -Dn | awk '/10de:1b07/ {print $1; exit}')}"
-[[ -n "${BDF}" ]] || { echo "ERROR: NVIDIA P102-100 (10de:1b07) not found"; exit 1; }
-echo "[*] P102-100 at ${BDF}, kernel ${KVER}"
+BDFS="$(lspci -Dn | awk '/10de:1b07/ {print $1}')"
+[[ -n "${BDFS}" ]] || { echo "ERROR: NVIDIA P102-100 (10de:1b07) not found"; exit 1; }
+echo "[*] P102-100 at: $(echo ${BDFS}), kernel ${KVER}"
 
 # 1) Patch nvidia.ko: block driver's Gen1 downgrade (mode=1 bail).
 python3 "${HERE}/scripts/patch_nvidia_ko.py" check
@@ -26,7 +27,7 @@ options nvidia NVreg_RegistryDwords="RmForceEnableGen2=1;RMPcieLinkSpeed=1"
 EOF
 
 # 4) systemd unit (boot-time push before containers start).
-sed "s/@BDF@/${BDF}/g" "${HERE}/systemd/p102gen2.service" > /etc/systemd/system/p102gen2.service
+install -m 0644 "${HERE}/systemd/p102gen2.service" /etc/systemd/system/p102gen2.service
 systemctl daemon-reload
 systemctl enable p102gen2.service
 
@@ -38,6 +39,8 @@ fi
 
 echo
 echo "Installed. Reboot to load patched nvidia.ko and run p102gen2.service, then verify:"
-echo "  cat /sys/bus/pci/devices/${BDF}/current_link_speed   # expect 5.0 GT/s"
-echo "  lspci -s ${BDF} -vv | grep LnkSta                    # expect Speed 5GT/s, Width x4"
+for BDF in ${BDFS}; do
+  echo "  cat /sys/bus/pci/devices/${BDF}/current_link_speed   # expect 5.0 GT/s"
+  echo "  lspci -s ${BDF} -vv | grep LnkSta                    # expect Speed 5GT/s, Width x4"
+done
 echo "  dmesg | grep p102gen2kr"

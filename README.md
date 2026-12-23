@@ -57,8 +57,11 @@ Then endpoint + upstream root port `LNKCTL2.TLS = 2`, root port `LNKCTL.RL` retr
 `systemd/p102gen2.service` runs at boot before `pve-guests.service` / `lxc.service`:
 it temporarily stops `nvidia-persistenced`, loads the module, does `unbind`/`bind`
 of every P102-100 GPU found (this triggers `nv_pci_probe` → kretprobe → push),
-then starts `nvidia-persistenced` again. Verify every card's link speed after
-boot; the unit logs a warning for any card not at `5.0 GT/s`.
+then repeats `unbind`/`bind` once more so the NVIDIA driver/NVML probes the cards
+after the links are already at Gen2 (otherwise `nvidia-smi` may report Gen1 for a
+card whose link is actually `5GT/s`), then starts `nvidia-persistenced` again.
+Verify every card's link speed after boot; the unit logs a warning for any card
+not at `5.0 GT/s`.
 
 ## Install
 
