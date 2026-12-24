@@ -1,0 +1,105 @@
+{
+  "label": "swift_iq3s_ts_p2p",
+  "model": "swift",
+  "port": 8088,
+  "W4": 3450,
+  "W32": 27500,
+  "ts": "2026-12-24 18:57:25",
+  "results": [
+    {
+      "name": "decode_short",
+      "wall_s": 9.37,
+      "prompt_n": 40,
+      "prompt_per_second": 77.8,
+      "predicted_n": 200,
+      "predicted_per_second": 23.0,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "cache_n": 0,
+      "usage": {
+        "completion_tokens": 200,
+        "prompt_tokens": 40,
+        "total_tokens": 240,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "prefill_4k",
+      "wall_s": 12.47,
+      "prompt_n": 3958,
+      "prompt_per_second": 326.2,
+      "predicted_n": 3,
+      "predicted_per_second": 17.9,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "cache_n": 0,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 3958,
+        "total_tokens": 3961,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "decode_4k",
+      "wall_s": 11.29,
+      "prompt_n": 527,
+      "prompt_per_second": 225.4,
+      "predicted_n": 200,
+      "predicted_per_second": 22.3,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "cache_n": 3442,
+      "usage": {
+        "completion_tokens": 200,
+        "prompt_tokens": 3969,
+        "total_tokens": 4169,
+        "prompt_tokens_details": {
+          "cached_tokens": 3442
+        }
+      }
+    },
+    {
+      "name": "prefill_32k",
+      "wall_s": 120.22,
+      "prompt_n": 31243,
+      "prompt_per_second": 261.4,
+      "predicted_n": 3,
+      "predicted_per_second": 15.3,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "cache_n": 0,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 31243,
+        "total_tokens": 31246,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "decode_32k",
+      "wall_s": 14.91,
+      "prompt_n": 527,
+      "prompt_per_second": 153.5,
+      "predicted_n": 200,
+      "predicted_per_second": 17.5,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "cache_n": 30727,
+      "usage": {
+        "completion_tokens": 200,
+        "prompt_tokens": 31254,
+        "total_tokens": 31454,
+        "prompt_tokens_details": {
+          "cached_tokens": 30727
+        }
+      }
+    }
+  ]
+}
