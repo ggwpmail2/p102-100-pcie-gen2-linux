@@ -1,0 +1,126 @@
+[
+  {
+    "N": 0,
+    "load_s": 17.0,
+    "warm1": {
+      "wall_s": 11.88,
+      "prompt_n": 163,
+      "prompt_tps": 60.6,
+      "pred_n": 120,
+      "pred_tps": 13.1,
+      "cache_n": 0,
+      "reasoning_n": 117
+    },
+    "decode_1": {
+      "wall_s": 9.26,
+      "prompt_n": 1,
+      "prompt_tps": 12.7,
+      "pred_n": 120,
+      "pred_tps": 13.1,
+      "cache_n": 162,
+      "reasoning_n": 117
+    },
+    "decode_2": {
+      "wall_s": 9.28,
+      "prompt_n": 1,
+      "prompt_tps": 12.8,
+      "pred_n": 120,
+      "pred_tps": 13.0,
+      "cache_n": 162,
+      "reasoning_n": 117
+    }
+  },
+  {
+    "N": 1,
+    "load_s": 17.0,
+    "warm1": {
+      "wall_s": 19.51,
+      "prompt_n": 163,
+      "prompt_tps": 27.6,
+      "pred_n": 120,
+      "pred_tps": 8.8,
+      "cache_n": 0,
+      "reasoning_n": 117
+    },
+    "decode_1": {
+      "wall_s": 13.56,
+      "prompt_n": 1,
+      "prompt_tps": 8.9,
+      "pred_n": 120,
+      "pred_tps": 8.9,
+      "cache_n": 162,
+      "reasoning_n": 117
+    },
+    "decode_2": {
+      "wall_s": 13.58,
+      "prompt_n": 1,
+      "prompt_tps": 8.9,
+      "pred_n": 120,
+      "pred_tps": 8.9,
+      "cache_n": 162,
+      "reasoning_n": 117
+    }
+  },
+  {
+    "N": 2,
+    "load_s": 17.0,
+    "warm1": {
+      "wall_s": 21.21,
+      "prompt_n": 163,
+      "prompt_tps": 25.8,
+      "pred_n": 120,
+      "pred_tps": 8.1,
+      "cache_n": 0,
+      "reasoning_n": 117
+    },
+    "decode_1": {
+      "wall_s": 14.92,
+      "prompt_n": 1,
+      "prompt_tps": 8.0,
+      "pred_n": 120,
+      "pred_tps": 8.1,
+      "cache_n": 162,
+      "reasoning_n": 117
+    },
+    "decode_2": {
+      "wall_s": 14.61,
+      "prompt_n": 1,
+      "prompt_tps": 8.3,
+      "pred_n": 120,
+      "pred_tps": 8.3,
+      "cache_n": 162,
+      "reasoning_n": 117
+    }
+  },
+  {
+    "N": 4,
+    "load_s": 17.0,
+    "warm1": {
+      "wall_s": 22.08,
+      "prompt_n": 163,
+      "prompt_tps": 24.7,
+      "pred_n": 120,
+      "pred_tps": 7.7,
+      "cache_n": 0,
+      "reasoning_n": 117
+    },
+    "decode_1": {
+      "wall_s": 15.74,
+      "prompt_n": 1,
+      "prompt_tps": 7.0,
+      "pred_n": 120,
+      "pred_tps": 7.7,
+      "cache_n": 162,
+      "reasoning_n": 117
+    },
+    "decode_2": {
+      "wall_s": 15.76,
+      "prompt_n": 1,
+      "prompt_tps": 7.7,
+      "pred_n": 120,
+      "pred_tps": 7.7,
+      "cache_n": 162,
+      "reasoning_n": 117
+    }
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "note": "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS on 2xP102-100, strata-glimmer v0.2.41 sm_61, GLIMMER_DISABLE_IQ_REPACK=1. Compiled from run stdout; server logs in CT100 /root/dev/Strata-v0241/tune-server-*.log. Sweep stopped after draft15; draft7/host0/kvsplits16 not run.",
+  "port": 8094,
+  "variants": [
+    {
+      "label": "base",
+      "args": [],
+      "env": {
+        "GLIMMER_DISABLE_IQ_REPACK": "1",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+      },
+      "load_s": 22.0,
+      "warm": {
+        "prompt_n": 163,
+        "prompt_tps": 60.5,
+        "pred_n": 120,
+        "pred_tps": 13.2
+      },
+      "decode_short": { "prompt_n": 1, "pred_n": 200, "pred_tps": 13.1 },
+      "prefill_4k": { "prompt_n": 3793, "prompt_tps": 120.9 },
+      "decode_4k": { "prompt_n": 20, "pred_n": 150, "pred_tps": 12.2 }
+    },
+    {
+      "label": "chunk4096",
+      "env": { "GLIMMER_PREFILL_CHUNK": "4096" },
+      "load_s": 17.0,
+      "warm": {
+        "prompt_n": 163,
+        "prompt_tps": 60.3,
+        "pred_n": 120,
+        "pred_tps": 13.0
+      },
+      "decode_short": { "prompt_n": 1, "pred_n": 200, "pred_tps": 12.9 },
+      "prefill_4k": { "prompt_n": 3793, "prompt_tps": 122.3 },
+      "decode_4k": { "prompt_n": 20, "pred_n": 150, "pred_tps": 12.0 }
+    },
+    {
+      "label": "chunk8192",
+      "env": { "GLIMMER_PREFILL_CHUNK": "8192" },
+      "load_s": 18.0,
+      "warm": {
+        "prompt_n": 163,
+        "prompt_tps": 59.8,
+        "pred_n": 120,
+        "pred_tps": 12.8
+      },
+      "decode_short": { "prompt_n": 1, "pred_n": 200, "pred_tps": 12.7 },
+      "prefill_4k": { "prompt_n": 3793, "prompt_tps": 121.5 },
+      "decode_4k": { "prompt_n": 20, "pred_n": 150, "pred_tps": 11.9 }
+    },
+    {
+      "label": "fastexp",
+      "env": { "GLIMMER_FAST_EXP2": "1" },
+      "load_s": 17.0,
+      "warm": {
+        "prompt_n": 163,
+        "prompt_tps": 26.3,
+        "pred_n": 120,
+        "pred_tps": 3.4
+      },
+      "decode_short": { "prompt_n": 1, "pred_n": 200, "pred_tps": 3.3 },
+      "prefill_4k": { "prompt_n": 3793, "prompt_tps": 119.2 },
+      "decode_4k": { "prompt_n": 20, "pred_n": 150, "pred_tps": 12.2 },
+      "note": "short-decode slow on first requests (cold/outlier); 4k decode back to baseline"
+    },
+    {
+      "label": "draft15",
+      "args": [
+        "--draft",
+        "/root/models-muse-glimmer-strata/dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf"
+      ],
+      "load_s": 22.0,
+      "warm": {
+        "prompt_n": 163,
+        "prompt_tps": 29.3,
+        "pred_n": 120,
+        "pred_tps": 1.8,
+        "draft_n": 427,
+        "draft_acc": 87
+      },
+      "decode_short": {
+        "prompt_n": 1,
+        "pred_n": 200,
+        "pred_tps": 1.5,
+        "draft_n": 945,
+        "draft_acc": 133
+      },
+      "prefill_4k": { "prompt_n": 3793, "prompt_tps": 117.9 },
+      "decode_4k": {
+        "prompt_n": 20,
+        "pred_n": 150,
+        "pred_tps": 2.4,
+        "draft_n": 1062,
+        "draft_acc": 75
+      }
+    }
+  ]
+}

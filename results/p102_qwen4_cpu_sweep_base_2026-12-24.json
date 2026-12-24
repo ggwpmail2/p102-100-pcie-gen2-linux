@@ -1,0 +1,389 @@
+[
+  {
+    "label": "base",
+    "extra_args": [],
+    "load_s": 27.0,
+    "warm": {
+      "wall_s": 1.73,
+      "prompt_n": 31,
+      "prompt_tps": 26.2,
+      "pred_n": 5,
+      "pred_tps": 9.5,
+      "draft_n": 3,
+      "draft_accepted": 1,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 98.4,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32224,
+          98.4
+        ]
+      ]
+    },
+    "decode_short": {
+      "wall_s": 19.27,
+      "prompt_n": 51,
+      "prompt_tps": 26.1,
+      "pred_n": 200,
+      "pred_tps": 11.6,
+      "draft_n": 126,
+      "draft_accepted": 73,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 100.7,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32224,
+          99.5
+        ]
+      ]
+    },
+    "prefill_4k": {
+      "wall_s": 9.02,
+      "prompt_n": 3969,
+      "prompt_tps": 445.1,
+      "pred_n": 3,
+      "pred_tps": 32.1,
+      "draft_n": 2,
+      "draft_accepted": 0,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 55.9,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32224,
+          49.5
+        ]
+      ]
+    },
+    "decode_4k": {
+      "wall_s": 12.74,
+      "prompt_n": 3980,
+      "prompt_tps": 460.5,
+      "pred_n": 200,
+      "pred_tps": 48.8,
+      "draft_n": 120,
+      "draft_accepted": 80,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 69.1,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32224,
+          67.6
+        ]
+      ]
+    },
+    "log_key_lines": [
+      "strata generate: Q4S experts mapped from /root/models-strata-qwen4/Qwen4-35B-A3B-Compact.strata (8.00 GiB, OS page cache; CPU pool for VRAM misses)",
+      "strata generate: Q4S CPU pool ISA: AVX2+FMA+F16C",
+      "strata generate: CPU pool tasks/phase: 30 (automatic), participating threads: 10",
+      "strata generate: CPU pool: 9 workers by default (10 physical cores, 20 logical processors; bounded by every physical core but the host's)",
+      "strata generate: CPU workers on logical processors 1-9 (9 workers, one per physical core; host on 0)",
+      "strata generate: low-VRAM card (9.9 GiB): automatic reserve 550 MiB (was 700 MiB) to expand the expert cache (--vram-reserve-mib N sets it)",
+      "strata generate: expert cache auto: 7.79 GiB free, 550 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 5376 slots",
+      "strata generate: expert cache 5376 slots, 4.18 GiB of VRAM; policy is",
+      "strata generate: layer split, CUDA1: 7.02 GiB free of 9.91, room for experts 6.14 GiB",
+      "strata generate: layer split: CUDA1 runs layers 21-39, expert cache 4864 slots (3.82 GiB), 4864 of its 4864 profiled pairs; slot 0 verified",
+      "strata serve: layer split: 100% of the experts resident, the prompt path's streamed ring 96 slots",
+      "strata serve: after the expert cache was written 3691 MiB were free; 1336 MiB were taken since (priced: 0 MiB of draft head and buffers + 256 MiB for the rest), 1336 MiB of it for the rest"
+    ]
+  },
+  {
+    "label": "r1200",
+    "extra_args": [
+      "--vram-reserve-mib",
+      "1200"
+    ],
+    "load_s": 22.0,
+    "warm": {
+      "wall_s": 0.59,
+      "prompt_n": 31,
+      "prompt_tps": 69.5,
+      "pred_n": 5,
+      "pred_tps": 36.5,
+      "draft_n": 3,
+      "draft_accepted": 1,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 100.4,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32531,
+          98.7
+        ]
+      ]
+    },
+    "decode_short": {
+      "wall_s": 4.71,
+      "prompt_n": 51,
+      "prompt_tps": 65.4,
+      "pred_n": 200,
+      "pred_tps": 51.0,
+      "draft_n": 120,
+      "draft_accepted": 83,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 102.6,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32531,
+          98.4
+        ]
+      ]
+    },
+    "prefill_4k": {
+      "wall_s": 9.05,
+      "prompt_n": 3969,
+      "prompt_tps": 443.7,
+      "pred_n": 3,
+      "pred_tps": 30.7,
+      "draft_n": 2,
+      "draft_accepted": 0,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 55.5,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32531,
+          49.2
+        ]
+      ]
+    },
+    "decode_4k": {
+      "wall_s": 12.67,
+      "prompt_n": 3980,
+      "prompt_tps": 459.5,
+      "pred_n": 200,
+      "pred_tps": 50.0,
+      "draft_n": 117,
+      "draft_accepted": 82,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 68.7,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32531,
+          67.4
+        ]
+      ]
+    },
+    "log_key_lines": [
+      "strata generate: Q4S experts mapped from /root/models-strata-qwen4/Qwen4-35B-A3B-Compact.strata (8.00 GiB, OS page cache; CPU pool for VRAM misses)",
+      "strata generate: Q4S CPU pool ISA: AVX2+FMA+F16C",
+      "strata generate: CPU pool tasks/phase: 30 (automatic), participating threads: 10",
+      "strata generate: CPU pool: 9 workers by default (10 physical cores, 20 logical processors; bounded by every physical core but the host's)",
+      "strata generate: CPU workers on logical processors 1-9 (9 workers, one per physical core; host on 0)",
+      "strata generate: expert cache auto: 7.79 GiB free, 1200 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 5376 slots",
+      "strata generate: expert cache 5376 slots, 4.18 GiB of VRAM; policy is",
+      "strata generate: layer split, CUDA1: 7.02 GiB free of 9.91, room for experts 5.51 GiB",
+      "strata generate: layer split: CUDA1 runs layers 21-39, expert cache 4864 slots (3.82 GiB), 4864 of its 4864 profiled pairs; slot 0 verified",
+      "strata serve: layer split: 100% of the experts resident, the prompt path's streamed ring 96 slots",
+      "strata serve: after the expert cache was written 3691 MiB were free; 1336 MiB were taken since (priced: 0 MiB of draft head and buffers + 256 MiB for the rest), 1336 MiB of it for the rest"
+    ]
+  },
+  {
+    "label": "r2400",
+    "extra_args": [
+      "--vram-reserve-mib",
+      "2400"
+    ],
+    "load_s": 23.0,
+    "warm": {
+      "wall_s": 0.59,
+      "prompt_n": 31,
+      "prompt_tps": 69.3,
+      "pred_n": 5,
+      "pred_tps": 36.4,
+      "draft_n": 3,
+      "draft_accepted": 1,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 98.3,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32798,
+          96.6
+        ]
+      ]
+    },
+    "decode_short": {
+      "wall_s": 4.82,
+      "prompt_n": 51,
+      "prompt_tps": 65.8,
+      "pred_n": 200,
+      "pred_tps": 49.5,
+      "draft_n": 122,
+      "draft_accepted": 79,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 102.7,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32798,
+          98.7
+        ]
+      ]
+    },
+    "prefill_4k": {
+      "wall_s": 9.06,
+      "prompt_n": 3969,
+      "prompt_tps": 443.0,
+      "pred_n": 3,
+      "pred_tps": 30.7,
+      "draft_n": 2,
+      "draft_accepted": 0,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 55.5,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32798,
+          49.4
+        ]
+      ]
+    },
+    "decode_4k": {
+      "wall_s": 12.56,
+      "prompt_n": 3980,
+      "prompt_tps": 457.7,
+      "pred_n": 200,
+      "pred_tps": 51.9,
+      "draft_n": 114,
+      "draft_accepted": 87,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 68.2,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          32798,
+          66.9
+        ]
+      ]
+    },
+    "log_key_lines": [
+      "strata generate: Q4S experts mapped from /root/models-strata-qwen4/Qwen4-35B-A3B-Compact.strata (8.00 GiB, OS page cache; CPU pool for VRAM misses)",
+      "strata generate: Q4S CPU pool ISA: AVX2+FMA+F16C",
+      "strata generate: CPU pool tasks/phase: 30 (automatic), participating threads: 10",
+      "strata generate: CPU pool: 9 workers by default (10 physical cores, 20 logical processors; bounded by every physical core but the host's)",
+      "strata generate: CPU workers on logical processors 1-9 (9 workers, one per physical core; host on 0)",
+      "strata generate: expert cache auto: 7.79 GiB free, 2400 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 5376 slots",
+      "strata generate: expert cache 5376 slots, 4.18 GiB of VRAM; policy is",
+      "strata generate: layer split, CUDA1: 7.02 GiB free of 9.91, room for experts 4.33 GiB",
+      "strata generate: layer split: CUDA1 runs layers 21-39, expert cache 4864 slots (3.82 GiB), 4864 of its 4864 profiled pairs; slot 0 verified",
+      "strata serve: layer split: 100% of the experts resident, the prompt path's streamed ring 96 slots",
+      "strata serve: after the expert cache was written 3691 MiB were free; 1336 MiB were taken since (priced: 0 MiB of draft head and buffers + 256 MiB for the rest), 1336 MiB of it for the rest"
+    ]
+  },
+  {
+    "label": "t1200",
+    "extra_args": [
+      "--vram-reserve-mib",
+      "1200",
+      "--pool-workers",
+      "4"
+    ],
+    "load_s": 23.0,
+    "warm": {
+      "wall_s": 0.59,
+      "prompt_n": 31,
+      "prompt_tps": 69.9,
+      "pred_n": 5,
+      "pred_tps": 36.2,
+      "draft_n": 3,
+      "draft_accepted": 1,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 97.2,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          33068,
+          97.2
+        ]
+      ]
+    },
+    "decode_short": {
+      "wall_s": 4.91,
+      "prompt_n": 51,
+      "prompt_tps": 65.7,
+      "pred_n": 200,
+      "pred_tps": 48.5,
+      "draft_n": 124,
+      "draft_accepted": 77,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 102.3,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          33068,
+          98.4
+        ]
+      ]
+    },
+    "prefill_4k": {
+      "wall_s": 9.08,
+      "prompt_n": 3969,
+      "prompt_tps": 442.1,
+      "pred_n": 3,
+      "pred_tps": 30.7,
+      "draft_n": 2,
+      "draft_accepted": 0,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 56.0,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          33068,
+          49.7
+        ]
+      ]
+    },
+    "decode_4k": {
+      "wall_s": 12.88,
+      "prompt_n": 3980,
+      "prompt_tps": 456.4,
+      "pred_n": 200,
+      "pred_tps": 48.2,
+      "draft_n": 121,
+      "draft_accepted": 78,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 68.8,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          33068,
+          67.6
+        ]
+      ]
+    },
+    "log_key_lines": [
+      "strata generate: Q4S experts mapped from /root/models-strata-qwen4/Qwen4-35B-A3B-Compact.strata (8.00 GiB, OS page cache; CPU pool for VRAM misses)",
+      "strata generate: Q4S CPU pool ISA: AVX2+FMA+F16C",
+      "strata generate: CPU pool tasks/phase: 15 (automatic), participating threads: 5",
+      "strata generate: CPU workers on logical processors 1-4 (4 workers, one per physical core; host on 0)",
+      "strata generate: expert cache auto: 7.79 GiB free, 1200 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 5376 slots",
+      "strata generate: expert cache 5376 slots, 4.18 GiB of VRAM; policy is",
+      "strata generate: layer split, CUDA1: 7.02 GiB free of 9.91, room for experts 5.51 GiB",
+      "strata generate: layer split: CUDA1 runs layers 21-39, expert cache 4864 slots (3.82 GiB), 4864 of its 4864 profiled pairs; slot 0 verified",
+      "strata serve: layer split: 100% of the experts resident, the prompt path's streamed ring 96 slots",
+      "strata serve: after the expert cache was written 3691 MiB were free; 1336 MiB were taken since (priced: 0 MiB of draft head and buffers + 256 MiB for the rest), 1336 MiB of it for the rest"
+    ]
+  }
+]

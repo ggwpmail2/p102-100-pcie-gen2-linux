@@ -1,0 +1,478 @@
+[
+  {
+    "label": "r4000",
+    "extra_args": [
+      "--vram-reserve-mib",
+      "4000"
+    ],
+    "load_s": 18.0,
+    "warm": {
+      "wall_s": 2.63,
+      "prompt_n": 31,
+      "prompt_tps": 17.4,
+      "pred_n": 5,
+      "pred_tps": 6.0,
+      "draft_n": 3,
+      "draft_accepted": 1,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 609.0,
+      "active_threads_ge5pct": 10,
+      "active_threads": [
+        [
+          "strata-host",
+          33452,
+          97.5
+        ],
+        [
+          "strata-pool-2",
+          33499,
+          57.1
+        ],
+        [
+          "strata-pool-6",
+          33503,
+          57.1
+        ],
+        [
+          "strata-pool-0",
+          33497,
+          56.8
+        ],
+        [
+          "strata-pool-1",
+          33498,
+          56.8
+        ],
+        [
+          "strata-pool-3",
+          33500,
+          56.8
+        ],
+        [
+          "strata-pool-4",
+          33501,
+          56.8
+        ],
+        [
+          "strata-pool-5",
+          33502,
+          56.8
+        ],
+        [
+          "strata-pool-7",
+          33504,
+          56.8
+        ],
+        [
+          "strata-pool-8",
+          33505,
+          56.8
+        ]
+      ]
+    },
+    "decode_short": {
+      "wall_s": 27.26,
+      "prompt_n": 51,
+      "prompt_tps": 17.2,
+      "pred_n": 200,
+      "pred_tps": 8.2,
+      "draft_n": 119,
+      "draft_accepted": 81,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 543.3,
+      "active_threads_ge5pct": 10,
+      "active_threads": [
+        [
+          "strata-host",
+          33452,
+          99.2
+        ],
+        [
+          "strata-pool-0",
+          33497,
+          49.3
+        ],
+        [
+          "strata-pool-1",
+          33498,
+          49.3
+        ],
+        [
+          "strata-pool-5",
+          33502,
+          49.3
+        ],
+        [
+          "strata-pool-6",
+          33503,
+          49.3
+        ],
+        [
+          "strata-pool-7",
+          33504,
+          49.3
+        ],
+        [
+          "strata-pool-8",
+          33505,
+          49.3
+        ],
+        [
+          "strata-pool-2",
+          33499,
+          49.2
+        ],
+        [
+          "strata-pool-3",
+          33500,
+          49.2
+        ],
+        [
+          "strata-pool-4",
+          33501,
+          49.2
+        ]
+      ]
+    },
+    "prefill_4k": {
+      "wall_s": 17.64,
+      "prompt_n": 3969,
+      "prompt_tps": 226.4,
+      "pred_n": 3,
+      "pred_tps": 28.9,
+      "draft_n": 2,
+      "draft_accepted": 0,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 88.1,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          33452,
+          77.0
+        ]
+      ]
+    },
+    "decode_4k": {
+      "wall_s": 13.03,
+      "prompt_n": 3980,
+      "prompt_tps": 456.9,
+      "pred_n": 200,
+      "pred_tps": 46.4,
+      "draft_n": 117,
+      "draft_accepted": 82,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 354.6,
+      "active_threads_ge5pct": 10,
+      "active_threads": [
+        [
+          "strata-host",
+          33452,
+          69.5
+        ],
+        [
+          "strata-pool-0",
+          33497,
+          31.3
+        ],
+        [
+          "strata-pool-1",
+          33498,
+          31.2
+        ],
+        [
+          "strata-pool-2",
+          33499,
+          31.2
+        ],
+        [
+          "strata-pool-3",
+          33500,
+          31.2
+        ],
+        [
+          "strata-pool-4",
+          33501,
+          31.2
+        ],
+        [
+          "strata-pool-5",
+          33502,
+          31.2
+        ],
+        [
+          "strata-pool-6",
+          33503,
+          31.2
+        ],
+        [
+          "strata-pool-7",
+          33504,
+          31.2
+        ],
+        [
+          "strata-pool-8",
+          33505,
+          31.2
+        ]
+      ]
+    },
+    "log_key_lines": [
+      "strata generate: Q4S experts mapped from /root/models-strata-qwen4/Qwen4-35B-A3B-Compact.strata (8.00 GiB, OS page cache; CPU pool for VRAM misses)",
+      "strata generate: Q4S CPU pool ISA: AVX2+FMA+F16C",
+      "strata generate: CPU pool tasks/phase: 30 (automatic), participating threads: 10",
+      "strata generate: CPU pool: 9 workers by default (10 physical cores, 20 logical processors; bounded by every physical core but the host's)",
+      "strata generate: CPU workers on logical processors 1-9 (9 workers, one per physical core; host on 0)",
+      "strata generate: expert cache auto: 7.52 GiB free, 4000 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 4309 slots",
+      "strata generate: expert cache 4038 slots, 3.37 GiB of VRAM; policy is",
+      "strata generate: layer split, CUDA1: 7.29 GiB free of 9.91, room for experts 3.03 GiB",
+      "strata generate: layer split: CUDA1 runs layers 24-39, expert cache 3822 slots (3.03 GiB), 3822 of its 4096 profiled pairs; slot 0 verified",
+      "strata serve: layer split: 77% of the experts resident, the prompt path's streamed ring 96 slots",
+      "strata serve: after the expert cache was written 4255 MiB were free; 1336 MiB were taken since (priced: 0 MiB of draft head and buffers + 256 MiB for the rest), 1336 MiB of it for the rest",
+      "strata serve: decode expert cache hit rate: 90.0% (2015 hits / 2240 lookups)",
+      "strata serve: PCIe share: the CPU pool takes 236 us per missed expert (3.6 GB/s of expert bytes), the link 1.6 GB/s -> pcie_frac 0.35 (was 0.10; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)",
+      "strata serve: PCIe share: the CPU pool takes 261 us per missed expert (3.2 GB/s of expert bytes), the link 1.6 GB/s -> pcie_frac 0.40 (was 0.35; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)",
+      "strata serve: decode expert cache hit rate: 97.2% (74026 hits / 76160 lookups)",
+      "strata serve: decode expert cache hit rate: 96.6% (1545 hits / 1600 lookups)",
+      "strata serve: decode expert cache hit rate: 98.1% (73771 hits / 75200 lookups)"
+    ]
+  },
+  {
+    "label": "r5000",
+    "extra_args": [
+      "--vram-reserve-mib",
+      "5000"
+    ],
+    "load_s": 16.0,
+    "warm": {
+      "wall_s": 0.96,
+      "prompt_n": 31,
+      "prompt_tps": 48.3,
+      "pred_n": 5,
+      "pred_tps": 15.8,
+      "draft_n": 3,
+      "draft_accepted": 1,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 820.7,
+      "active_threads_ge5pct": 10,
+      "active_threads": [
+        [
+          "strata-host",
+          33842,
+          87.3
+        ],
+        [
+          "strata-pool-2",
+          33889,
+          82.1
+        ],
+        [
+          "strata-pool-6",
+          33893,
+          82.1
+        ],
+        [
+          "strata-pool-7",
+          33894,
+          82.1
+        ],
+        [
+          "strata-pool-8",
+          33895,
+          82.1
+        ],
+        [
+          "strata-pool-0",
+          33887,
+          81.0
+        ],
+        [
+          "strata-pool-1",
+          33888,
+          81.0
+        ],
+        [
+          "strata-pool-3",
+          33890,
+          81.0
+        ],
+        [
+          "strata-pool-4",
+          33891,
+          81.0
+        ],
+        [
+          "strata-pool-5",
+          33892,
+          81.0
+        ]
+      ]
+    },
+    "decode_short": {
+      "wall_s": 6.92,
+      "prompt_n": 51,
+      "prompt_tps": 48.8,
+      "pred_n": 200,
+      "pred_tps": 34.1,
+      "draft_n": 129,
+      "draft_accepted": 72,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 912.4,
+      "active_threads_ge5pct": 10,
+      "active_threads": [
+        [
+          "strata-pool-5",
+          33892,
+          91.6
+        ],
+        [
+          "strata-pool-0",
+          33887,
+          91.5
+        ],
+        [
+          "strata-pool-1",
+          33888,
+          91.5
+        ],
+        [
+          "strata-pool-4",
+          33891,
+          91.5
+        ],
+        [
+          "strata-pool-6",
+          33893,
+          91.5
+        ],
+        [
+          "strata-pool-7",
+          33894,
+          91.3
+        ],
+        [
+          "strata-pool-8",
+          33895,
+          91.3
+        ],
+        [
+          "strata-pool-2",
+          33889,
+          91.2
+        ],
+        [
+          "strata-pool-3",
+          33890,
+          91.2
+        ],
+        [
+          "strata-host",
+          33842,
+          87.1
+        ]
+      ]
+    },
+    "prefill_4k": {
+      "wall_s": 9.52,
+      "prompt_n": 3969,
+      "prompt_tps": 426.1,
+      "pred_n": 3,
+      "pred_tps": 15.5,
+      "draft_n": 2,
+      "draft_accepted": 0,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 87.4,
+      "active_threads_ge5pct": 1,
+      "active_threads": [
+        [
+          "strata-host",
+          33842,
+          52.1
+        ]
+      ]
+    },
+    "decode_4k": {
+      "wall_s": 13.94,
+      "prompt_n": 3980,
+      "prompt_tps": 442.0,
+      "pred_n": 200,
+      "pred_tps": 40.6,
+      "draft_n": 121,
+      "draft_accepted": 79,
+      "cache_n": 0,
+      "engine_cpu_pct_total": 393.2,
+      "active_threads_ge5pct": 10,
+      "active_threads": [
+        [
+          "strata-host",
+          33842,
+          67.7
+        ],
+        [
+          "strata-pool-1",
+          33888,
+          35.3
+        ],
+        [
+          "strata-pool-0",
+          33887,
+          35.2
+        ],
+        [
+          "strata-pool-2",
+          33889,
+          35.2
+        ],
+        [
+          "strata-pool-4",
+          33891,
+          35.2
+        ],
+        [
+          "strata-pool-5",
+          33892,
+          35.2
+        ],
+        [
+          "strata-pool-6",
+          33893,
+          35.2
+        ],
+        [
+          "strata-pool-7",
+          33894,
+          35.2
+        ],
+        [
+          "strata-pool-8",
+          33895,
+          35.2
+        ],
+        [
+          "strata-pool-3",
+          33890,
+          35.1
+        ]
+      ]
+    },
+    "log_key_lines": [
+      "strata generate: Q4S experts mapped from /root/models-strata-qwen4/Qwen4-35B-A3B-Compact.strata (8.00 GiB, OS page cache; CPU pool for VRAM misses)",
+      "strata generate: Q4S CPU pool ISA: AVX2+FMA+F16C",
+      "strata generate: CPU pool tasks/phase: 30 (automatic), participating threads: 10",
+      "strata generate: CPU pool: 9 workers by default (10 physical cores, 20 logical processors; bounded by every physical core but the host's)",
+      "strata generate: CPU workers on logical processors 1-9 (9 workers, one per physical core; host on 0)",
+      "strata generate: expert cache auto: 7.37 GiB free, 5000 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 2862 slots",
+      "strata generate: expert cache 2335 slots, 2.24 GiB of VRAM; policy is",
+      "strata generate: layer split, CUDA1: 7.44 GiB free of 9.91, room for experts 2.21 GiB",
+      "strata generate: layer split: CUDA1 runs layers 26-39, expert cache 2680 slots (2.21 GiB), 2680 of its 3584 profiled pairs; slot 0 verified",
+      "strata serve: #4870 mid-coverage expert cache (5015 of 10240 slots, 49.0%): adaptive defaults every 4 -> 2, swaps 96 -> 192, decay 0.70 -> 0.92",
+      "strata serve: after the expert cache was written 5255 MiB were free; 1336 MiB were taken since (priced: 0 MiB of draft head and buffers + 256 MiB for the rest), 1336 MiB of it for the rest",
+      "strata serve: decode expert cache hit rate: 77.6% (1739 hits / 2240 lookups)",
+      "strata serve: PCIe share: the CPU pool takes 226 us per missed expert (3.7 GB/s of expert bytes), the link 1.6 GB/s -> pcie_frac 0.35 (was 0.10; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)",
+      "strata serve: PCIe share: the CPU pool takes 249 us per missed expert (3.4 GB/s of expert bytes), the link 1.6 GB/s -> pcie_frac 0.40 (was 0.35; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)",
+      "strata serve: decode expert cache hit rate: 92.7% (76238 hits / 82240 lookups)",
+      "strata serve: decode expert cache hit rate: 83.2% (1332 hits / 1600 lookups)",
+      "strata serve: decode expert cache hit rate: 95.0% (73530 hits / 77440 lookups)"
+    ]
+  }
+]

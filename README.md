@@ -156,6 +156,16 @@ Q4S DP4A prefill is opt-in (`STRATA_Q4S_PREFILL_DP4A=1`) and not bit-exact
 (int8 activations per 64). Details and raw JSON:
 [`results/2026-12-24-strata-sm61-turbo-q4sdp4a.md`](results/2026-12-24-strata-sm61-turbo-q4sdp4a.md).
 
+**vLLM for Pascal (2026-12-24, 2×P102):** `MattImmesoete/pascal-compatible-vllm`
+v0.32 (`pascal_gguf`, CUDA 12.4 build, PP=2). Qwen4-35B-A3B:
+`UD-Q4_K_XL` — 31/35 experts/layer, prefill 1.62k **68 t/s**, decode
+**2.7 t/s**; max context 884,512 (slots 51/52). `UD-IQ3_XXS` — 191/171
+experts/layer, explicit KV 1 GiB/card, prefill **180 t/s**, decode **13 t/s**
+(ctx 8k config). All 256 experts do not fit on 2×10 GB. Muse Glimmer 1.5 30B
+INT4 (dense, all weights in VRAM) — max context 601,600, prefill **636 t/s**,
+decode **21 t/s**. Details:
+[`results/2026-12-24-vllm-pascal-qwen4-muse.md`](results/2026-12-24-vllm-pascal-qwen4-muse.md).
+
 **Swift 1.5 Qwen3.8-27B (dense, GSQ-RCO IQ3_S, llama.cpp sm_61):** default
 layer split — prefill 4k **375.8 t/s**, 32k **338.5 t/s**; decode
 **15.0 / 14.6 / 12.5 t/s** (short / 4k / 32k); `-sm tensor` — prefill
@@ -165,6 +175,35 @@ gain (llama.cpp ignores the MTP head). Note: after idle the P102 memory clock
 can sit at 405 MHz (decode ~3 t/s) until sustained load ramps both cards to
 5508 MHz; all numbers above are warm. See
 [`results/2026-12-24-swift15-27b-llamacpp.md`](results/2026-12-24-swift15-27b-llamacpp.md).
+
+**Strata Muse Glimmer / CPU pool (2026-12-24):** on Qwen4 Compact turbo all
+10,240 experts fit VRAM, so the 9 CPU pool workers sleep and only `strata-host`
+spins (~1 core); forcing misses with `--vram-reserve-mib 4000/5000` engages all
+workers (543–912% CPU) but decode drops 48.8 → 46.4 / 40.6 t/s. On Glimmer
+IQ3_XXS with `GLIMMER_DISABLE_IQ_REPACK=1` (best), `--cpu-ffn` 1/2/4/16 lowers
+decode 13.1 → 8.9 / 8.1 / 7.7 / 2.8 t/s; prefill stays ~121 t/s and drops with
+CPU FFN. `GLIMMER_PREFILL_CHUNK=4096/8192`, `GLIMMER_FAST_EXP2=1` and the
+DFlash-2 draft (1.5–2.4 t/s) gave no gain. Details and raw JSON:
+[`results/2026-12-24-strata-cpu-and-glimmer-tuning.md`](results/2026-12-24-strata-cpu-and-glimmer-tuning.md),
+[`results/p102_glimmer_tune_sweep_2026-12-24.json`](results/p102_glimmer_tune_sweep_2026-12-24.json).
+
+**Muse Glimmer 1.5 30B — NInfer-all vs vLLM Pascal (2026-12-24):** NInfer-all
+2026-12-24.4 with `WaveCut/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-NInfer-all`
+(15.13 GiB): the automatic tensor split gave GPU0 only 5% of MLP rows
+(1024/19968), so an explicit `--tensor-split 45,55` is required; with
+`--tensor-parallel-prompt-partials int8` and 3 DFlash2 drafts (best) it reaches
+prefill **381–400 t/s** (4k), decode **13.2–13.6 t/s** (4k) / **12.3 t/s**
+(15.4k). vLLM Pascal is faster: **PP2** — prefill **641 / 638 t/s**
+(4k / 15.4k), decode **22.0 / 20.8 / 16.5 t/s**; **TP2**
+(`-tp 2 --disable-custom-all-reduce`) — prefill 407 / 364 t/s, decode
+**32.8 / 30.8 / 22.5 t/s** (best for chat/agents; PP2 for long cold prompts).
+P102 memory clocks can stick at 405 MHz under vLLM (decode 3.4 t/s) until
+warmed to 5508 MHz; `PASCAL_DP4A_*`, `--max-num-batched-tokens 1024` and
+`PASCAL_TP_HOST_REDUCE=1` gave no gain. Details and raw JSON:
+[`results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md`](results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md),
+[`results/p102_bench2_ninfer_muse_ts4555.json`](results/p102_bench2_ninfer_muse_ts4555.json),
+[`results/vllm_muse_p102_tp2.json`](results/vllm_muse_p102_tp2.json),
+[`results/vllm_muse_p102_pp2_warm.json`](results/vllm_muse_p102_pp2_warm.json).
 
 ## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
