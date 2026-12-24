@@ -205,6 +205,20 @@ warmed to 5508 MHz; `PASCAL_DP4A_*`, `--max-num-batched-tokens 1024` and
 [`results/vllm_muse_p102_tp2.json`](results/vllm_muse_p102_tp2.json),
 [`results/vllm_muse_p102_pp2_warm.json`](results/vllm_muse_p102_pp2_warm.json).
 
+**P2P between two P102-100 (2026-12-25, driver 580.196.07):** enabled without a
+driver binary patch via `NVreg_RegistryDwords` only: `ForceP2P=0x111;
+CLForceP2P=0x111; RMDisableFeatureDisablement=1` plus `NVreg_DmaRemapPeerMmio=0`
+(keep `RmForceEnableGen2=1;RMPcieLinkSpeed=1`). Do not add
+`RMPcieP2PType=1;RMForceStaticBar1=1;PeerMappingOverride=1;RMForceP2PType=1`: on
+Pascal those give wrong/stale peer mappings (peer writes lost, `cudaMemcpyPeer`
+zeros) even though `nvidia-smi topo -p2p` reports OK. With the working config
+`nvidia-smi topo -p2p r/w` is OK both ways, CUDA `canAccessPeer` is 1/1,
+`verify/p2p_correctness.cu` passes remote READ/WRITE/DMA COPY both directions at
+**1.43 GB/s per direction** (Gen2 x4; buffers up to 1 GiB verified), and NCCL
+allreduce passes at 4 B–64 MiB with `via P2P/CUMEM`. vLLM Muse Glimmer TP2 with
+`NCCL_P2P_DISABLE=0` decodes 33.4 / 31.3 / 22.9 t/s (short/4k/15k; prior
+32.8/30.8/22.5, ~2% within noise). Details and config:
+[`results/2026-12-25-p2p-enable.md`](results/2026-12-25-p2p-enable.md).
 ## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
 We investigated Gen3 support; it is **not achievable** on this card/host without
