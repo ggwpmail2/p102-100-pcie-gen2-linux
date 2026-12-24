@@ -4,6 +4,18 @@
 # Supports one or more P102-100 cards (all 10de:1b07 devices on the host).
 set -euo pipefail
 
+LOCK_P0=0
+for arg in "$@"; do
+  case "$arg" in
+    --lock-p0) LOCK_P0=1 ;;
+    -h|--help)
+      echo "Usage: sudo bash $0 [--lock-p0]"
+      echo "  --lock-p0  keep PowerMizer P0 / GDDR5X off stuck 405 MHz (idle power rises)"
+      exit 0 ;;
+    *) echo "ERROR: unknown argument: $arg" >&2; exit 1 ;;
+  esac
+done
+
 [[ ${EUID} -eq 0 ]] || { echo "run as root"; exit 1; }
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 KVER="$(uname -r)"
@@ -21,9 +33,22 @@ install -d "/lib/modules/${KVER}/extra"
 install -m 0644 "${HERE}/src/p102gen2kr.ko" "/lib/modules/${KVER}/extra/p102gen2kr.ko"
 depmod -a "${KVER}"
 
-# 3) Driver registry hints (Gen2 allow).
-cat > /etc/modprobe.d/99-p102-gen2.conf <<'EOF'
-options nvidia NVreg_RegistryDwords="RmForceEnableGen2=1;RMPcieLinkSpeed=1"
+# 3) Driver registry hints (Gen2 allow + verified P2P override).
+# Do NOT add RMPcieP2PType=1 / RMForceStaticBar1=1 / PeerMappingOverride=1 /
+# RMForceP2PType=1: on Pascal 580 they produce broken/stale peer mappings.
+DWORDS="RmForceEnableGen2=1;RMPcieLinkSpeed=1;ForceP2P=0x111;CLForceP2P=0x111;RMDisableFeatureDisablement=1"
+PM_OPT=""
+if [[ ${LOCK_P0} -eq 1 ]]; then
+  DWORDS="${DWORDS};OverrideMaxPerf=0x1;PowerMizerEnable=0x1;PerfLevelSrc=0x2222;PowerMizerDefault=0x1;PowerMizerDefaultAC=0x1"
+  PM_OPT=" NVreg_DynamicPowerManagement=0x00"
+fi
+cat > /etc/modprobe.d/99-p102-gen2.conf <<EOF
+# P102-100: keep driver from downgrading PCIe to Gen1 + P2P (verified 2026-12-25, driver 580.196.07)
+# Working P2P override: ForceP2P+CLForceP2P+RMDisableFeatureDisablement, default PCIe P2P path.
+# Do NOT add RMPcieP2PType=1 / RMForceStaticBar1=1 / PeerMappingOverride=1 / RMForceP2PType=1:
+# on Pascal those produced wrong/stale peer mappings (peer writes lost, cudaMemcpyPeer zeros).
+options nvidia NVreg_RegistryDwords="${DWORDS}"
+options nvidia NVreg_DmaRemapPeerMmio=0${PM_OPT}
 EOF
 
 # 4) systemd unit (boot-time push before containers start).

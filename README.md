@@ -219,6 +219,13 @@ allreduce passes at 4 B–64 MiB with `via P2P/CUMEM`. vLLM Muse Glimmer TP2 wit
 `NCCL_P2P_DISABLE=0` decodes 33.4 / 31.3 / 22.9 t/s (short/4k/15k; prior
 32.8/30.8/22.5, ~2% within noise). Details and config:
 [`results/2026-12-25-p2p-enable.md`](results/2026-12-25-p2p-enable.md).
+
+**Lock P0 / stuck 405 MHz (2026-12-25):** `scripts/install.sh --lock-p0` (or the
+bzbk option) adds `NVreg_DynamicPowerManagement=0x00` and PowerMizer P0 keys
+while keeping the Gen2+P2P RegistryDwords. After reboot both cards stay at
+P0 / 5508 MHz even idle; P2P remains OK and the CUDA bidirectional
+read/write/`cudaMemcpyPeer` test passes. Cost on P102: ~51–83 W per card idle.
+Details: [`results/2026-12-25-lockp0-p2p-reboot.md`](results/2026-12-25-lockp0-p2p-reboot.md).
 ## PCIe Gen3 (8.0 GT/s) — not possible on P102-100 in this host
 
 We investigated Gen3 support; it is **not achievable** on this card/host without
