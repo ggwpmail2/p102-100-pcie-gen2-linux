@@ -50,7 +50,7 @@ vLLM на холодных картах (mem clock 405 МГц) даёт **3,4–
 Дефолтные 3 драфта — оптимум; больше только добавляет стоимость верификации на медленных ядрах. `--lookup-ngram`/`--ngram-draft-tokens` для Muse недоступны (лог NInfer).
 
 **Лучший NInfer:** `TS=45,55`, `--tensor-parallel-prompt-partials int8`, `--spec dflash2 --draft-tokens 3` → prefill ~381–400 (4k), decode ~13,6 (4k) / 12,3 (15,4k).
-JSON: `p102_bench2_ninfer_muse_ts11.json`, `p102_bench2_ninfer_muse_ts4555.json`. Скрипт: `scripts/serve-ninfer-muse-p102.sh`.
+JSON: `p102_bench2_ninfer_muse_ts11.json`, `p102_bench2_ninfer_muse_ts4555.json`. Скрипт: `bench/serve-ninfer-muse-p102.sh`.
 
 ## vLLM Pascal (`/root/serve-pascal-muse.sh` / `/root/serve-pascal-muse-tp.sh`)
 
@@ -73,4 +73,4 @@ JSON: `p102_bench2_ninfer_muse_ts11.json`, `p102_bench2_ninfer_muse_ts4555.json`
 - Шаблон Muse использует `reasoning_effort` (low/medium/high/xhigh, дефолт xhigh), а не `enable_thinking`; vLLM-бенч шёл с дефолтным xhigh (в 200 токенов упирались reasoning-токены), NInfer-бенч — с `enable_thinking:false` (в логе NInfer «thinking off»). Скорости токенов сравнимы, но для продакшна на vLLM задавать `reasoning_effort`.
 - Для честного сравнения prefill на vLLM TTFT≈prompt/streaming; `decode_15k` падает из-за стоимости attention на длинном контексте (int4 KV).
 
-JSON: `vllm_muse_p102_pp2_warm.json`, `vllm_muse_p102_tp2.json`, `vllm_muse_p102_tp2_b1024.json`, `vllm_muse_p102_tp2_cuda_w8.json`, `vllm_muse_p102_tp2_hostreduce.json`. Скрипты: `scripts/vllm_bench_muse_p102.py`, `scripts/serve-pascal-muse-tp.sh` (PP2-скрипт остался `/root/serve-pascal-muse.sh`).
+JSON: `vllm_muse_p102_pp2_warm.json`, `vllm_muse_p102_tp2.json`, `vllm_muse_p102_tp2_b1024.json`, `vllm_muse_p102_tp2_cuda_w8.json`, `vllm_muse_p102_tp2_hostreduce.json`. Скрипты: `bench/vllm_bench_muse_p102.py`, `bench/serve-pascal-muse-tp.sh` (PP2-скрипт остался `/root/serve-pascal-muse.sh`).

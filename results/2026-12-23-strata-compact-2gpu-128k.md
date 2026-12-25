@@ -18,7 +18,7 @@ only `--max-context` raised from 32768 to **131072**
   = **127,214 tokens**; decode 200 tokens, temp 0.7, thinking off.
   The first 16k warm-up request is deliberately separate (`seed=44`), the
   128k prompt uses `seed=55`, so prefill is fresh and GPU is already warm.
-- Raw JSON: [`p102_bench128k_strata2gpu_2026-12-23.json`](p102_bench128k_strata2gpu_2026-12-23.json).
+- Raw JSON: [`p102_bench128k_strata2gpu_2026-12-23.json`](raw/p102_bench128k_strata2gpu_2026-12-23.json).
 
 ## Results (2 × P102-100, both Gen2 x4)
 
@@ -38,7 +38,7 @@ only `--max-context` raised from 32768 to **131072**
 Config `/root/dev/Strata/strata-qwen4-compact-2gpu-128k-p8192.json`
 (`--prefill 8192`, `--max-context 131072`; run with the host power cap at
 **200 W per card**, `nvidia-smi` showed `power.limit 200.00 W`).
-Raw JSON: [`p102_bench128k_strata2gpu_p8192_2026-12-23.json`](p102_bench128k_strata2gpu_p8192_2026-12-23.json).
+Raw JSON: [`p102_bench128k_strata2gpu_p8192_2026-12-23.json`](raw/p102_bench128k_strata2gpu_p8192_2026-12-23.json).
 
 | Scenario                       |     `--prefill 4096` |     **`--prefill 8192`** |                      change |
 | ------------------------------ | -------------------: | -----------------------: | --------------------------: |
@@ -80,5 +80,5 @@ With the separate sm_61 turbo + Q4S prefill DP4A build and `--prefill 8192`,
 fresh 127,214-token prefill is **809.0 t/s** (baseline 370.0 t/s, +119%, wall
 157.4 s vs 344.1 s); decode 128k 46.6 t/s (baseline 47.8). See
 [`2026-12-24-strata-sm61-turbo-q4sdp4a.md`](2026-12-24-strata-sm61-turbo-q4sdp4a.md)
-and [`p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json`](p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json).
+and [`p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json`](raw/p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json).
 Baseline build and configs are unchanged.

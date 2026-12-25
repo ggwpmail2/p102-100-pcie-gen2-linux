@@ -34,8 +34,8 @@ P2P заметно ускоряет prefill (~11%) и чуть-чуть decode (
 
 JSON:
 
-- [`vllm_muse_tp2_nop2p2_2026-12-25.json`](vllm_muse_tp2_nop2p2_2026-12-25.json)
-- [`vllm_muse_tp2_p2p_2026-12-25.json`](vllm_muse_tp2_p2p_2026-12-25.json)
+- [`vllm_muse_tp2_nop2p2_2026-12-25.json`](raw/vllm_muse_tp2_nop2p2_2026-12-25.json)
+- [`vllm_muse_tp2_p2p_2026-12-25.json`](raw/vllm_muse_tp2_p2p_2026-12-25.json)
 - лог NCCL: `/root/vllm-vllm_muse_tp2_p2p_2026-12-25.log` в CT100
   (`via P2P/CUMEM`).
 
@@ -74,10 +74,10 @@ prefill (он стабилен и совпадает с прошлым заме�
 
 JSON:
 
-- [`p102_bench2_ninfer_muse_host_p2p_2026-12-25.json`](p102_bench2_ninfer_muse_host_p2p_2026-12-25.json)
-- [`p102_bench2_ninfer_muse_peerwrite_p2p_2026-12-25.json`](p102_bench2_ninfer_muse_peerwrite_p2p_2026-12-25.json)
-- [`p102_bench2_ninfer_muse_peerread_p2p_2026-12-25.json`](p102_bench2_ninfer_muse_peerread_p2p_2026-12-25.json)
-- [`p102_bench2_ninfer_muse_auto_p2p_2026-12-25.json`](p102_bench2_ninfer_muse_auto_p2p_2026-12-25.json)
+- [`p102_bench2_ninfer_muse_host_p2p_2026-12-25.json`](raw/p102_bench2_ninfer_muse_host_p2p_2026-12-25.json)
+- [`p102_bench2_ninfer_muse_peerwrite_p2p_2026-12-25.json`](raw/p102_bench2_ninfer_muse_peerwrite_p2p_2026-12-25.json)
+- [`p102_bench2_ninfer_muse_peerread_p2p_2026-12-25.json`](raw/p102_bench2_ninfer_muse_peerread_p2p_2026-12-25.json)
+- [`p102_bench2_ninfer_muse_auto_p2p_2026-12-25.json`](raw/p102_bench2_ninfer_muse_auto_p2p_2026-12-25.json)
 
 ## Вывод
 

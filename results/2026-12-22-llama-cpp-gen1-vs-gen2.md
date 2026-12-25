@@ -25,11 +25,11 @@ Date: 2026-12-22/23. Same card, host, model and prompts as
 disabled` and `direct depthwise conv not supported, set to disabled` for
     this model on sm_61; the `-fa on` request is effectively off.
 - VRAM: `-cmoe` → 3.3/10.2 GB; `-ncmoe 24` → 8.25/10.2 GB.
-- Bench: same `scripts/p102_bench2.py` prompts (3,969 and 31,254 tokens;
+- Bench: same `bench/p102_bench2.py` prompts (3,969 and 31,254 tokens;
   decode generates 200 tokens, temp 0.7; prefill temp 0).
-- Raw results: [`p102_bench_llama_gen1_ncmoe24_2026-12-22.json`](p102_bench_llama_gen1_ncmoe24_2026-12-22.json),
-  [`p102_bench_llama_gen2_ncmoe24_2026-12-22.json`](p102_bench_llama_gen2_ncmoe24_2026-12-22.json),
-  [`p102_bench_llama_gen2_2026-12-22.json`](p102_bench_llama_gen2_2026-12-22.json) (`-cmoe`, Gen2 only).
+- Raw results: [`p102_bench_llama_gen1_ncmoe24_2026-12-22.json`](raw/p102_bench_llama_gen1_ncmoe24_2026-12-22.json),
+  [`p102_bench_llama_gen2_ncmoe24_2026-12-22.json`](raw/p102_bench_llama_gen2_ncmoe24_2026-12-22.json),
+  [`p102_bench_llama_gen2_2026-12-22.json`](raw/p102_bench_llama_gen2_2026-12-22.json) (`-cmoe`, Gen2 only).
 
 ## Results
 

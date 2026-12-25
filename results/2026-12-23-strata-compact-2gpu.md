@@ -1,7 +1,7 @@
 # Qwen4-35B-A3B Strata Compact on 2 × P102-100: main engine, layer split, Gen2 x4
 
 Date: 2026-12-23. Same host (both P102-100 links Gen2 x4), model pack and
-`scripts/p102_bench2.py` prompts as the single-card and dual-card runs.
+`bench/p102_bench2.py` prompts as the single-card and dual-card runs.
 
 ## Why the main engine instead of `strata-q4-lite`
 
@@ -61,7 +61,7 @@ cmake --build build-strata-sm61 -j8 --target strata
 ## Results (matched prompts: 3,969 and 31,254 tok; decode 200 tok, temp 0.7)
 
 Server restarted fresh, GPU warm (`strata2gpu_run2`; raw JSON
-[`p102_bench2_strata2gpu_warm_2026-12-23.json`](p102_bench2_strata2gpu_warm_2026-12-23.json)):
+[`p102_bench2_strata2gpu_warm_2026-12-23.json`](raw/p102_bench2_strata2gpu_warm_2026-12-23.json)):
 
 | Scenario         | Context (tok) | 1 GPU `strata-q4-lite` | **2 GPU main strata** | 2 GPU / 1 GPU |
 | ---------------- | ------------: | ---------------------: | --------------------: | ------------: |
@@ -79,7 +79,7 @@ reuse + 4.1 s gen). MTP draft acceptance: 79/122, 84/117, 84/115 (short / 4k /
 ### Cold first-request anomaly
 
 On the very first run immediately after model load (`strata2gpu`, raw JSON
-[`p102_bench2_strata2gpu_cold_2026-12-23.json`](p102_bench2_strata2gpu_cold_2026-12-23.json))
+[`p102_bench2_strata2gpu_cold_2026-12-23.json`](raw/p102_bench2_strata2gpu_cold_2026-12-23.json))
 the first short/long requests were ~2× slower (decode short **15.8 t/s**,
 prefill 4k **142.1 t/s**), while 32k prefill (498.9 t/s) and 4k decode decode
 speed (49.0 t/s) were already at steady state. A fresh server restarted with
@@ -115,5 +115,5 @@ patch + new Q4S prefill DP4A path) improves the 4k/32k prefill to
 **460.6 / 799.4 t/s** (same-day clean baseline 285.7 / 474.4 t/s, +61% / +69%);
 decode stays ~49-51 t/s. See
 [`2026-12-24-strata-sm61-turbo-q4sdp4a.md`](2026-12-24-strata-sm61-turbo-q4sdp4a.md)
-and [`p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json`](p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json).
+and [`p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json`](raw/p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json).
 Baseline build and configs are unchanged.

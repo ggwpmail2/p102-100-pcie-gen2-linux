@@ -35,7 +35,7 @@ llama.cpp runs (Gen2 x4 state, `5.0 GT/s`).
 MTP draft acceptance: short 64/182, 4k 75/176, 32k 62/184. Wall clock:
 prefill 4k 92 s, 32k 662 s, decode 32k 711 s.
 
-Raw: [`p102_bench_strata_compact_gen2_2026-12-22.json`](p102_bench_strata_compact_gen2_2026-12-22.json).
+Raw: [`p102_bench_strata_compact_gen2_2026-12-22.json`](raw/p102_bench_strata_compact_gen2_2026-12-22.json).
 
 ## Why so slow on this setup
 

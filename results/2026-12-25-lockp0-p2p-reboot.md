@@ -1,7 +1,7 @@
 # P102-100: `--lock-p0` поверх P2P (ребут 2026-12-25)
 
 Цель: убрать залипание GDDR5X на 405 МГц (bzbk `--lock-p0`), не сломав P2P
-(`results/2026-12-25-p2p-enable.md`). Host `192.168.1.131`, драйвер 580.196.07.
+(`results/2026-12-25-p2p-enable.md`). The test host, драйвер 580.196.07.
 
 ## Что изменено
 
@@ -29,7 +29,7 @@ persistenced). Заменено на `Wants=nvidia-persistenced.service` (бэк
   `RegistryDwords` содержит и P2P, и PowerMizer-ключи.
 - Ссылки: обе `5.0 GT/s PCIe`, width `4`; `pcie.link.gen.current=2`.
 - P2P: `nvidia-smi topo -p2p r/w` = `OK` в обе стороны.
-- `/root/p2p_check.cu` (CT100, sm_61, 64 МиБ): `canAccessPeer 1/1`,
+- `tests/p2p_check.cu` (CT100, sm_61, 64 МиБ): `canAccessPeer 1/1`,
   remote kernel READ/WRITE + `cudaMemcpyPeer` PASS в обе стороны,
   `P2P_BIDIRECTIONAL_DATA_INTEGRITY_PASS`.
 - Мониторинг NVML: постоянных `mon.sh`/`p102-temp-guard.sh` нет; p3 не требуется.

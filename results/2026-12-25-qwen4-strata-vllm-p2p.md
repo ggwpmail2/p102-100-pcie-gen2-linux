@@ -28,7 +28,7 @@ P2P-выигрыша нет, т.к. layer-split транспорт — host. (У
 режим `--peer-device N` — вторая карта как expert-cache tier по P2P; в этом
 замере не использовался.)
 
-JSON: [`p102_bench2_strata_qwen4_turbo_p2p_2026-12-25.json`](p102_bench2_strata_qwen4_turbo_p2p_2026-12-25.json).
+JSON: [`p102_bench2_strata_qwen4_turbo_p2p_2026-12-25.json`](raw/p102_bench2_strata_qwen4_turbo_p2p_2026-12-25.json).
 
 ## vLLM Pascal Qwen4 UD-IQ3_XXS — только PP=2, P2P не даёт выигрыша
 
@@ -54,10 +54,10 @@ streamed experts support tp=1, ep=1 only` (эксперты в GGUF стримя
 
 JSON:
 
-- [`vllm_qwen4_pp2_p2p_2026-12-25.json`](vllm_qwen4_pp2_p2p_2026-12-25.json)
-- [`vllm_qwen4_pp2_nop2p_warm_2026-12-25.json`](vllm_qwen4_pp2_nop2p_warm_2026-12-25.json)
+- [`vllm_qwen4_pp2_p2p_2026-12-25.json`](raw/vllm_qwen4_pp2_p2p_2026-12-25.json)
+- [`vllm_qwen4_pp2_nop2p_warm_2026-12-25.json`](raw/vllm_qwen4_pp2_nop2p_warm_2026-12-25.json)
 - холодный прогон для справки:
-  [`vllm_qwen4_pp2_nop2p_2026-12-25.json`](vllm_qwen4_pp2_nop2p_2026-12-25.json)
+  [`vllm_qwen4_pp2_nop2p_2026-12-25.json`](raw/vllm_qwen4_pp2_nop2p_2026-12-25.json)
 
 ## Вывод по Qwen4
 

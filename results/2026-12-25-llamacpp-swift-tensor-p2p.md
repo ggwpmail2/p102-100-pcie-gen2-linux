@@ -1,6 +1,6 @@
 # Swift 1.5 Qwen3.8-27B IQ3_S, llama.cpp `-sm tensor` с P2P на 2×P102-100
 
-Дата: 2026-12-25. Хост 192.168.1.131 (2×P102-100 10 ГБ, Gen2 x4, 200 Вт,
+Дата: 2026-12-25. Стенд (2×P102-100 10 ГБ, Gen2 x4, 200 Вт,
 P2P включён, lock-p0: обе карты 5508 МГц в ходе замера), CT100.
 Та же методика, модель, бинарь и флаги, что в
 [`2026-12-24-swift15-27b-llamacpp.md`](2026-12-24-swift15-27b-llamacpp.md):
@@ -45,7 +45,7 @@ Gen2 x4; для больших MoE/TP стоит проверять отдель
 
 ## Сырые данные
 
-- [`p102_bench2_swift_iq3s_ts_p2p_2026-12-25.json`](p102_bench2_swift_iq3s_ts_p2p_2026-12-25.json)
+- [`p102_bench2_swift_iq3s_ts_p2p_2026-12-25.json`](raw/p102_bench2_swift_iq3s_ts_p2p_2026-12-25.json)
 - Прошлый замер без P2P:
-  [`p102_bench2_swift_iq3s_tensor_2026-12-24.json`](p102_bench2_swift_iq3s_tensor_2026-12-24.json),
-  [`p102_bench2_swift_iq3s_layer_2026-12-24.json`](p102_bench2_swift_iq3s_layer_2026-12-24.json)
+  [`p102_bench2_swift_iq3s_tensor_2026-12-24.json`](raw/p102_bench2_swift_iq3s_tensor_2026-12-24.json),
+  [`p102_bench2_swift_iq3s_layer_2026-12-24.json`](raw/p102_bench2_swift_iq3s_layer_2026-12-24.json)

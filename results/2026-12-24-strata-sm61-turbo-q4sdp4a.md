@@ -1,6 +1,6 @@
 # Strata sm_61 turbo + Q4S DP4A prefill on 2 × P102-100 (Qwen4-35B-A3B Compact)
 
-Date: 2026-12-24. Host `192.168.1.131` (2 × P102-100 10 GB, GP102 sm_61,
+Date: 2026-12-24. The test host (2 × P102-100 10 GB, GP102 sm_61,
 both PCIe Gen2 x4, 200 W power limit), LXC 100 (`llm-test`). Same model
 (`Qwen4-35B-A3B-Compact` Q4S `.strata` main-pack), same prompts and bench
 scripts as the 2026-12-23 dual-P102 runs.
@@ -14,15 +14,15 @@ Prefill **4k: 460.6 t/s** (baseline 285.7, **+61%**); **32k: 799.4 t/s**
 Raw JSONs:
 
 - Turbo + Q4S DP4A, clean 32k run:
-  [`p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json`](p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json)
+  [`p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json`](raw/p102_bench2_turbo_q4sdp4a_clean_2026-12-24.json)
 - Same binary, warm server with `STRATA_PREFILL_TIMING=1` (decode_short valid):
-  [`p102_bench2_turbo_q4sdp4a_2026-12-24.json`](p102_bench2_turbo_q4sdp4a_2026-12-24.json)
+  [`p102_bench2_turbo_q4sdp4a_2026-12-24.json`](raw/p102_bench2_turbo_q4sdp4a_2026-12-24.json)
 - Fork turbo patch only (before Q4S prefill DP4A):
-  [`p102_bench2_turbo3_2026-12-24.json`](p102_bench2_turbo3_2026-12-24.json)
+  [`p102_bench2_turbo3_2026-12-24.json`](raw/p102_bench2_turbo3_2026-12-24.json)
 - Baseline (current `build-strata-sm61/strata`, same warm-up):
-  [`p102_bench2_base_clean_2026-12-24.json`](p102_bench2_base_clean_2026-12-24.json)
+  [`p102_bench2_base_clean_2026-12-24.json`](raw/p102_bench2_base_clean_2026-12-24.json)
 - 128k `--prefill 8192` turbo + Q4S DP4A:
-  [`p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json`](p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json)
+  [`p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json`](raw/p102_bench128k_turbo_q4sdp4a_p8192_2026-12-24.json)
 
 ### 32k (`--prefill 4096`)
 
