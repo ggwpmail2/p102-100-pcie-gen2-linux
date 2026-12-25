@@ -1,0 +1,13 @@
+## q3_c262_s23 ['9641 MiB', '9545 MiB']
+q3_c262_s23 {"p": 51483, "cached": 0, "n": 300, "ttft": 122.95, "pf": 418.7, "tg": 41.5} needle True gpu0 sm=60% pwr=139W clk=1697 rx=850 tx=138 t=79 | gpu1 sm=89% pwr=131W clk=1747 rx=1363 tx=176 t=58 | cpu=10%
+q3_c262_s23   след. реплика {"p": 51812, "cached": 51782, "n": 250, "ttft": 0.73, "pf": 40.9, "tg": 45.7}
+## q3_c262_s25 ['9649 MiB', '9551 MiB']
+q3_c262_s25 {"p": 51484, "cached": 0, "n": 300, "ttft": 96.79, "pf": 531.9, "tg": 43.3} needle True gpu0 sm=70% pwr=152W clk=1684 rx=1073 tx=145 t=82 | gpu1 sm=84% pwr=132W clk=1744 rx=1338 tx=153 t=60 | cpu=12%
+q3_c262_s25   след. реплика {"p": 51813, "cached": 51783, "n": 250, "ttft": 0.69, "pf": 43.7, "tg": 45.3}
+## q3_c262_s27 ['9649 MiB', '9555 MiB']
+q3_c262_s27 {"p": 51482, "cached": 0, "n": 300, "ttft": 89.85, "pf": 573.0, "tg": 40.5} needle True gpu0 sm=80% pwr=155W clk=1641 rx=1206 tx=180 t=82 | gpu1 sm=81% pwr=130W clk=1741 rx=1219 tx=160 t=59 | cpu=11%
+q3_c262_s27   след. реплика {"p": 51811, "cached": 51781, "n": 250, "ttft": 0.72, "pf": 41.5, "tg": 49.6}
+BEST (573.0, '27')
+## q3_c262_full_s27 ['9649 MiB', '9555 MiB']
+q3_c262_full_s27 {"p": 215319, "cached": 0, "n": 300, "ttft": 315.88, "pf": 681.6, "tg": 35.8} needle True gpu0 sm=93% pwr=169W clk=1499 rx=1395 tx=182 t=91 | gpu1 sm=90% pwr=144W clk=1705 rx=1462 tx=166 t=66 | cpu=8%
+q3_c262_full_s27   след. реплика {"p": 215650, "cached": 215312, "n": 250, "ttft": 3.7, "pf": 91.3, "tg": 49.3}

@@ -169,6 +169,20 @@ prefill 113.0→113.7 / 102.6→103.1 t/s (unchanged). Reports and raw JSON:
 [`results/2026-12-25-strata-v0242-sm61.md`](results/2026-12-25-strata-v0242-sm61.md),
 [`results/2026-12-25-strata-v0242-bench.md`](results/2026-12-25-strata-v0242-bench.md).
 
+**Qwen3.8-Flash-Next on Strata, 2×P102-100 (2026-12-25/26):** GSQ-RCO Q2_0 and
+IQ3_XXS, layer split, int8 KV, MTP, 200 W limit. Cold prompts, mostly one run
+per point (about 5% spread).
+
+| Quant | Context | Prompt | Prefill t/s | First token | Decode t/s |
+|---|---|---|---|---|---|
+| Q2_0 | 131k | 116k | 756 | 154 s | 47 |
+| IQ3_XXS | 32k | 26.7k | 523 | 51 s | 52 |
+| IQ3_XXS | 131k | 113k | 741 | 152 s | 44 |
+| IQ3_XXS | 262k | 215k | 682 | 316 s | 36 |
+
+Details, configs and raw output (in Russian):
+[`results/qwen38-2026-12-25/REPORT.md`](results/qwen38-2026-12-25/REPORT.md).
+
 **vLLM for Pascal (2026-12-24, 2×P102):** `MattImmesoete/pascal-compatible-vllm`
 v0.32 (`pascal_gguf`, CUDA 12.4 build, PP=2). Qwen4-35B-A3B:
 `UD-Q4_K_XL` — 31/35 experts/layer, prefill 1.62k **68 t/s**, decode

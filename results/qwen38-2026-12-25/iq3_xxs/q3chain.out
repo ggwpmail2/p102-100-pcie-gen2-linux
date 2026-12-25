@@ -1,0 +1,42 @@
+DOWNLOAD_OK
+stopped
+tokenizer/: vocab 248320, merges 247587, pre qwen35, specials {'tokenizer.ggml.eos_token_id': 248046, 'tokenizer.ggml.padding_token_id': 248044, 'tokenizer.ggml.bos_token_id': 248044}
+model shards: Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf, Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf
+index.txt: 1079 tensors, 302 served natively, 0 in extra.bin, arena 1.43 GiB
+total 1502104
+drwxr-xr-x 3 root root       4096 Dec 25 17:29 .
+drwxr-xr-x 4 root root       4096 Dec 25 17:29 ..
+-rw-r--r-- 1 root root        310 Dec 25 17:29 conversions.json
+-rw-r--r-- 1 root root 1538035200 Dec 25 17:29 dense.bin
+-rw-r--r-- 1 root root      93687 Dec 25 17:29 index.txt
+-rw-r--r-- 1 root root       3296 Dec 25 17:29 native_experts.txt
+drwxr-xr-x 2 root root       4096 Dec 25 17:29 tokenizer
+## q3_32k ['9649 MiB', '9551 MiB']
+q3_32k {"p": 2514, "cached": 0, "n": 300, "ttft": 15.23, "pf": 165.1, "tg": 51.0} needle True gpu0 sm=53% pwr=119W clk=1728 rx=792 tx=135 t=68 | gpu1 sm=62% pwr=112W clk=1810 rx=618 tx=120 t=50 | cpu=30%
+q3_32k   след. реплика {"p": 2843, "cached": 2813, "n": 250, "ttft": 0.56, "pf": 53.6, "tg": 55.5}
+q3_32k {"p": 9531, "cached": 0, "n": 300, "ttft": 29.32, "pf": 325.1, "tg": 50.2} needle True gpu0 sm=57% pwr=133W clk=1763 rx=714 tx=89 t=72 | gpu1 sm=62% pwr=110W clk=1736 rx=884 tx=96 t=54 | cpu=17%
+q3_32k   след. реплика {"p": 9860, "cached": 9830, "n": 250, "ttft": 0.59, "pf": 50.9, "tg": 52.7}
+q3_32k {"p": 26055, "cached": 0, "n": 300, "ttft": 57.27, "pf": 455.0, "tg": 50.5} needle True gpu0 sm=65% pwr=137W clk=1643 rx=958 tx=141 t=77 | gpu1 sm=78% pwr=125W clk=1740 rx=1203 tx=166 t=57 | cpu=12%
+q3_32k   след. реплика {"p": 26386, "cached": 26048, "n": 250, "ttft": 2.11, "pf": 159.8, "tg": 52.3}
+               total        used        free      shared  buff/cache   available
+Mem:           51200       45966         167        1743        6809        5233
+strata generate: 1466 MiB of weights loaded from /root/models-qwen38/packs/iq3_xxs in 1.2 s (302 canonical tensors skipped: served natively)
+strata prefill: STRATA_PF_I8_LEAN=3072 on
+strata mtp: draft layer loaded (Q2_0 S2), 878 MiB of VRAM (experts 675, dense 111), files read in 1.43 s (550 MiB/s)
+strata generate: loaded 39.97 GiB at 1.11 GiB/s
+strata generate: --pipeline-windows 2: 278 MiB of CUDA0 kept out of the expert cache (the second verifier, the GDN snapshots)
+strata generate: expert cache auto: 7.54 GiB free, 256 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 4162 slots
+strata generate: expert cache 4649 slots, 6.77 GiB of VRAM; policy is
+strata generate: layer split: CUDA1 runs layers 25-47, expert cache 2992 slots (5.43 GiB), 2992 of its 11776 profiled pairs; slot 0 verified
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: token graph hit path: 7641 resident experts, decided on the device
+strata serve: the prompt path borrows 2288 CUDA0 cache slots (3.34 GiB)
+strata serve:   CUDA1 prompt path borrows 1833 of its 2992 slots (3.35 GiB)
+strata serve: #4870 mid-coverage expert cache (7641 of 24576 slots, 31.1%): adaptive defaults every 4 -> 2, swaps 96 -> 192, decay 0.70 -> 0.92
+strata serve: 495 MiB of VRAM free with everything loaded
+strata serve: after the expert cache was written 789 MiB were free; 294 MiB were taken since (priced: 278 MiB of draft head and buffers + 256 MiB for the rest), 16 MiB of it for the rest
+strata serve: CUDA1: 593 MiB of VRAM free with everything loaded
+strata verify: capturing the 1-token window (315 MiB of VRAM free)
+strata verify: capturing the 2-token window (305 MiB of VRAM free)
+strata verify: capturing the 3-token window (295 MiB of VRAM free)
+strata verify: capturing the 4-token window (285 MiB of VRAM free)

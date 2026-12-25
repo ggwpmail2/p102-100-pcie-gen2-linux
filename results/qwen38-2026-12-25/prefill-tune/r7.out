@@ -1,0 +1,7 @@
+help45 6333 295.4 needle True gpu0 sm=47% pwr=128W clk=1753 rx=563 tx=157 t=74 | gpu1 sm=45% pwr=102W clk=1790 rx=728 tx=86 t=53 | cpu=7%
+help45 18917 481.7 needle True gpu0 sm=70% pwr=141W clk=1588 rx=932 tx=151 t=78 | gpu1 sm=66% pwr=112W clk=1689 rx=1090 tx=126 t=56 | cpu=9%
+help45 decode [43.2, 61.6]
+peer 6333 326.9 needle True gpu0 sm=94% pwr=144W clk=1657 rx=1317 tx=369 t=75 | gpu1 sm=20% pwr=68W clk=1819 rx=69 tx=85 t=47 | cpu=8%
+peer 18918 323.8 needle True gpu0 sm=96% pwr=148W clk=1612 rx=1304 tx=235 t=79 | gpu1 sm=15% pwr=73W clk=1759 rx=41 tx=74 t=48 | cpu=7%
+peer 27807 344.5 needle True gpu0 sm=98% pwr=152W clk=1584 rx=1237 tx=290 t=82 | gpu1 sm=16% pwr=72W clk=1762 rx=129 tx=53 t=48 | cpu=10%
+peer decode [34.9, 40.8]

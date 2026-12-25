@@ -1,0 +1,25 @@
+text 287667 ctx ['32768']
+s_base 552 124.3 needle True gpu0 sm=68% pwr=110W clk=1835 rx=334 tx=76 t=68 | gpu1 sm=53% pwr=99W clk=1829 rx=896 tx=102 t=48 | cpu=29%
+s_base 528 141.8 needle True gpu0 sm=27% pwr=102W clk=1828 rx=70 tx=134 t=68 | gpu1 sm=35% pwr=101W clk=1834 rx=849 tx=87 t=49 | cpu=34%
+s_base 1049 161.5 needle True gpu0 sm=38% pwr=115W clk=1806 rx=494 tx=145 t=69 | gpu1 sm=60% pwr=106W clk=1811 rx=480 tx=143 t=49 | cpu=22%
+s_base 1022 173.1 needle True gpu0 sm=37% pwr=106W clk=1767 rx=569 tx=170 t=70 | gpu1 sm=42% pwr=106W clk=1807 rx=818 tx=97 t=49 | cpu=25%
+s_base 2054 202.4 needle True gpu0 sm=51% pwr=97W clk=1719 rx=453 tx=96 t=71 | gpu1 sm=53% pwr=85W clk=1789 rx=539 tx=101 t=50 | cpu=16%
+s_base 2072 197.3 needle True gpu0 sm=42% pwr=98W clk=1788 rx=619 tx=58 t=71 | gpu1 sm=45% pwr=90W clk=1726 rx=620 tx=71 t=51 | cpu=16%
+s_base 3089 172.9 needle True gpu0 sm=43% pwr=115W clk=1791 rx=695 tx=87 t=71 | gpu1 sm=48% pwr=100W clk=1779 rx=798 tx=92 t=51 | cpu=6%
+s_base ERR <HTTPError 400: 'Bad Request'>
+s_3072 552 129.9 needle True gpu0 sm=58% pwr=115W clk=1842 rx=511 tx=83 t=68 | gpu1 sm=61% pwr=105W clk=1847 rx=659 tx=105 t=49 | cpu=29%
+s_3072 528 148.9 needle True gpu0 sm=33% pwr=96W clk=1838 rx=473 tx=131 t=69 | gpu1 sm=48% pwr=100W clk=1847 rx=850 tx=80 t=49 | cpu=34%
+s_3072 1050 171.1 needle True gpu0 sm=29% pwr=106W clk=1759 rx=487 tx=55 t=69 | gpu1 sm=43% pwr=86W clk=1825 rx=238 tx=101 t=50 | cpu=22%
+s_3072 1023 186.0 needle True gpu0 sm=50% pwr=139W clk=1784 rx=704 tx=99 t=69 | gpu1 sm=46% pwr=117W clk=1830 rx=578 tx=71 t=49 | cpu=25%
+s_3072 2054 221.1 needle True gpu0 sm=42% pwr=104W clk=1712 rx=396 tx=84 t=70 | gpu1 sm=42% pwr=79W clk=1798 rx=696 tx=85 t=51 | cpu=17%
+s_3072 2069 215.6 needle True gpu0 sm=46% pwr=103W clk=1800 rx=302 tx=22 t=70 | gpu1 sm=41% pwr=97W clk=1824 rx=352 tx=66 t=51 | cpu=17%
+s_3072 3090 178.2 needle True gpu0 sm=46% pwr=108W clk=1794 rx=696 tx=90 t=71 | gpu1 sm=52% pwr=86W clk=1712 rx=799 tx=91 t=51 | cpu=6%
+s_3072 ERR <HTTPError 400: 'Bad Request'>
+s_1024 552 66.2 needle True gpu0 sm=40% pwr=114W clk=1840 rx=566 tx=70 t=67 | gpu1 sm=47% pwr=77W clk=1847 rx=755 tx=71 t=47 | cpu=7%
+s_1024 528 70.0 needle True gpu0 sm=46% pwr=112W clk=1849 rx=834 tx=94 t=68 | gpu1 sm=46% pwr=79W clk=1847 rx=589 tx=58 t=47 | cpu=7%
+s_1024 1049 69.4 needle True gpu0 sm=46% pwr=97W clk=1833 rx=679 tx=137 t=68 | gpu1 sm=50% pwr=70W clk=1811 rx=679 tx=79 t=47 | cpu=6%
+s_1024 1022 101.3 needle True gpu0 sm=42% pwr=94W clk=1731 rx=655 tx=89 t=69 | gpu1 sm=45% pwr=76W clk=1821 rx=772 tx=89 t=48 | cpu=6%
+s_1024 2054 131.5 needle True gpu0 sm=49% pwr=96W clk=1787 rx=791 tx=91 t=69 | gpu1 sm=53% pwr=82W clk=1825 rx=906 tx=103 t=48 | cpu=6%
+s_1024 2070 131.0 needle True gpu0 sm=51% pwr=102W clk=1806 rx=790 tx=91 t=69 | gpu1 sm=50% pwr=82W clk=1816 rx=919 tx=105 t=49 | cpu=6%
+s_1024 3089 184.1 needle True gpu0 sm=44% pwr=113W clk=1704 rx=740 tx=93 t=70 | gpu1 sm=50% pwr=76W clk=1724 rx=849 tx=99 t=50 | cpu=6%
+s_1024 decode [44.9, 59.3]

@@ -1,0 +1,20 @@
+p10k_t1k 6333 316.8 needle True gpu0 sm=42% pwr=126W clk=1732 rx=623 tx=77 t=72 | gpu1 sm=51% pwr=112W clk=1787 rx=891 tx=104 t=51 | cpu=7%
+p10k_t1k 18917 537.5 needle True gpu0 sm=67% pwr=147W clk=1682 rx=763 tx=143 t=76 | gpu1 sm=61% pwr=129W clk=1672 rx=756 tx=96 t=57 | cpu=6%
+p10k_t1k 27807 590.3 needle True gpu0 sm=72% pwr=150W clk=1588 rx=865 tx=180 t=81 | gpu1 sm=65% pwr=133W clk=1728 rx=910 tx=106 t=61 | cpu=6%
+p10k_t1k decode [44.0, 60.2]
+p12k_t1k 6332 316.8 needle True gpu0 sm=45% pwr=127W clk=1752 rx=593 tx=72 t=75 | gpu1 sm=48% pwr=101W clk=1778 rx=766 tx=89 t=53 | cpu=6%
+p12k_t1k 18918 476.0 needle True gpu0 sm=63% pwr=133W clk=1627 rx=740 tx=87 t=79 | gpu1 sm=59% pwr=121W clk=1654 rx=828 tx=101 t=58 | cpu=6%
+p12k_t1k 27807 517.8 needle True gpu0 sm=73% pwr=146W clk=1584 rx=971 tx=184 t=82 | gpu1 sm=64% pwr=127W clk=1716 rx=909 tx=100 t=61 | cpu=6%
+p12k_t1k decode [43.3, 59.5]
+p10240b 6333 308.6 needle True gpu0 sm=48% pwr=122W clk=1746 rx=690 tx=79 t=76 | gpu1 sm=48% pwr=97W clk=1804 rx=679 tx=80 t=53 | cpu=7%
+p10240b 18917 534.3 needle True gpu0 sm=65% pwr=140W clk=1600 rx=823 tx=99 t=80 | gpu1 sm=59% pwr=128W clk=1706 rx=807 tx=100 t=58 | cpu=6%
+p10240b 27807 589.1 needle True gpu0 sm=73% pwr=152W clk=1580 rx=980 tx=195 t=83 | gpu1 sm=66% pwr=138W clk=1741 rx=845 tx=107 t=62 | cpu=6%
+p10240b decode [43.8, 59.2]
+det_orig decode [44.2, 59.8]
+det_lean decode [43.8, 58.8]
+det_orig2 decode [43.2, 59.6]
+common prefix orig-orig2 532/838 orig-lean 532/838
+common prefix orig-orig2 827/827 orig-lean 532/827
+We need answer user's request in Russian: "Сделай подробное резюме текста выше." Need summarize detailed. Need produce final in Russian. Need analyze text. It's a long documentation excerpt about Strata? Models, benchmarks, Windows/Linux setup, memory modes, GPU sharing, API. Need detailed summary. Need likely include key points: benchmark table, m
+---
+We need answer user's request in Russian: "Сделай подробное резюме текста выше." Need summarize detailed. Need produce final in Russian. Need analyze text. It's a long documentation excerpt about Strata? Models, benchmarks, Windows/Linux setup, memory modes, GPU sharing, API. Need detailed summary. Need likely include key points: benchmark table, m

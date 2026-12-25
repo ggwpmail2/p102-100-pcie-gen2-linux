@@ -1,0 +1,3 @@
+nt64 6333 300.1 needle True gpu0 sm=38% pwr=113W clk=1750 rx=495 tx=110 t=70 | gpu1 sm=63% pwr=117W clk=1763 rx=976 tx=112 t=53 | cpu=6%
+nt64 18917 461.5 needle True gpu0 sm=53% pwr=129W clk=1668 rx=758 tx=115 t=76 | gpu1 sm=73% pwr=139W clk=1692 rx=1103 tx=126 t=59 | cpu=6%
+nt64 decode [43.4, 58.2]

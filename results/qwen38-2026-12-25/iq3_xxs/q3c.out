@@ -1,0 +1,16 @@
+## q3_auto14k ['9659 MiB', '9561 MiB']
+q3_auto14k {"p": 7734, "cached": 0, "n": 300, "ttft": 28.23, "pf": 274.0, "tg": 49.8} needle True gpu0 sm=53% pwr=114W clk=1697 rx=746 tx=145 t=73 | gpu1 sm=64% pwr=116W clk=1787 rx=856 tx=108 t=53 | cpu=18%
+q3_auto14k   след. реплика {"p": 8063, "cached": 8033, "n": 250, "ttft": 0.57, "pf": 52.9, "tg": 50.9}
+q3_auto14k {"p": 26659, "cached": 0, "n": 300, "ttft": 51.02, "pf": 522.6, "tg": 51.7} needle True gpu0 sm=66% pwr=142W clk=1639 rx=703 tx=119 t=80 | gpu1 sm=65% pwr=130W clk=1761 rx=871 tx=105 t=60 | cpu=13%
+q3_auto14k   след. реплика {"p": 26988, "cached": 26958, "n": 250, "ttft": 0.61, "pf": 49.2, "tg": 55.1}
+## q3_auto20k ['9673 MiB', '9575 MiB']
+q3_auto20k {"p": 26024, "cached": 0, "n": 300, "ttft": 62.02, "pf": 419.6, "tg": 47.3} needle True gpu0 sm=60% pwr=131W clk=1633 rx=709 tx=113 t=76 | gpu1 sm=63% pwr=121W clk=1712 rx=801 tx=96 t=57 | cpu=12%
+q3_auto20k   след. реплика {"p": 26353, "cached": 26323, "n": 250, "ttft": 0.67, "pf": 44.8, "tg": 53.6}
+## q3_c131_14k ['9657 MiB', '9559 MiB']
+q3_c131_14k {"p": 26023, "cached": 0, "n": 300, "ttft": 54.02, "pf": 481.8, "tg": 45.6} needle True gpu0 sm=53% pwr=131W clk=1628 rx=688 tx=89 t=77 | gpu1 sm=71% pwr=133W clk=1728 rx=1026 tx=119 t=59 | cpu=13%
+q3_c131_14k   след. реплика {"p": 26352, "cached": 26322, "n": 250, "ttft": 0.64, "pf": 47.1, "tg": 52.9}
+q3_c131_14k {"p": 120200, "cached": 0, "n": 300, "ttft": 173.93, "pf": 691.1, "tg": 46.8} needle True gpu0 sm=73% pwr=158W clk=1563 rx=779 tx=148 t=88 | gpu1 sm=90% pwr=155W clk=1677 rx=1357 tx=167 t=67 | cpu=8%
+q3_c131_14k   след. реплика {"p": 120529, "cached": 120499, "n": 250, "ttft": 0.72, "pf": 41.6, "tg": 47.7}
+## q3_c131_20k ['9657 MiB', '9559 MiB']
+q3_c131_20k {"p": 112799, "cached": 0, "n": 300, "ttft": 171.08, "pf": 659.3, "tg": 43.7} needle True gpu0 sm=73% pwr=156W clk=1591 rx=887 tx=143 t=87 | gpu1 sm=89% pwr=155W clk=1701 rx=1341 tx=157 t=67 | cpu=9%
+q3_c131_20k   след. реплика {"p": 113128, "cached": 113098, "n": 250, "ttft": 0.7, "pf": 42.7, "tg": 48.6}

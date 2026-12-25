@@ -1,0 +1,3 @@
+q2_r3 {'math': [15, 15], 'code': [6, 8]} CJK/склейки [0, 0] 182s
+  miss ('code', 'Напиши на Python 3 def calc(s): вычисляет выражение с + - * ', '/ div\n        return float(num)\n\n    return parse_expr()\n```')
+  miss ('code', "Напиши на Python 3 def parse_dur(s): строку вида '1d 2h30m15", '     raise ValueError("Invalid format")\n    return total\n```')

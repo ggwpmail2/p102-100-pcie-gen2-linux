@@ -1,0 +1,11 @@
+lm4_16k 6333 190.8 needle True gpu0 sm=43% pwr=108W clk=1715 rx=530 tx=62 t=73 | gpu1 sm=51% pwr=106W clk=1812 rx=596 tx=276 t=53 | cpu=6%
+lm4_16k 18916 295.3 needle True gpu0 sm=57% pwr=137W clk=1664 rx=442 tx=82 t=78 | gpu1 sm=63% pwr=114W clk=1678 rx=765 tx=358 t=57 | cpu=6%
+lm4_16k 27807 332.0 needle True gpu0 sm=63% pwr=145W clk=1614 rx=458 tx=55 t=82 | gpu1 sm=73% pwr=132W clk=1685 rx=692 tx=434 t=61 | cpu=6%
+lm4_16k decode [42.7, 59.5]
+lm2_16k 6331 194.4 needle True gpu0 sm=44% pwr=116W clk=1695 rx=350 tx=32 t=76 | gpu1 sm=51% pwr=104W clk=1793 rx=439 tx=385 t=55 | cpu=6%
+lm2_16k 18918 306.6 needle True gpu0 sm=60% pwr=138W clk=1609 rx=434 tx=87 t=80 | gpu1 sm=64% pwr=121W clk=1672 rx=678 tx=364 t=58 | cpu=6%
+lm2_16k 27806 341.8 needle True gpu0 sm=70% pwr=146W clk=1643 rx=482 tx=53 t=84 | gpu1 sm=74% pwr=124W clk=1686 rx=755 tx=460 t=61 | cpu=6%
+lm2_16k decode [42.2, 56.5]
+c11_s26 18918 450.8 needle True gpu0 sm=67% pwr=141W clk=1668 rx=870 tx=173 t=81 | gpu1 sm=57% pwr=113W clk=1737 rx=828 tx=100 t=57 | cpu=6%
+c11_s26 27805 529.1 needle True gpu0 sm=70% pwr=149W clk=1597 rx=806 tx=91 t=84 | gpu1 sm=58% pwr=128W clk=1678 rx=638 tx=77 t=61 | cpu=6%
+c11_s26 decode [42.4, 58.5]

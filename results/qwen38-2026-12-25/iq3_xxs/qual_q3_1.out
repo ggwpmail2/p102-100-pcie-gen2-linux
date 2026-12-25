@@ -1,0 +1,2 @@
+q3_r1 {'math': [15, 15], 'code': [7, 8]} CJK/склейки [0, 0] 223s
+  miss ('code', 'Напиши на Python 3 def topo(n, edges): топологическая сортир', ' len(result) != n:\n        return None\n    return result\n```')

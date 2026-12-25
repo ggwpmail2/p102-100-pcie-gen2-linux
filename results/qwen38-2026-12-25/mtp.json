@@ -1,0 +1,48 @@
+{
+  "exe": "/root/dev/Strata-v0242/build-flash-sm61/strata",
+  "args": [
+    "--pack",
+    "/root/models-qwen38/packs/q2_0",
+    "--native",
+    "/root/models-qwen38/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+    "--ple-gguf",
+    "/root/models-qwen38/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf",
+    "--expert-profile",
+    "/root/dev/Strata-v0242/terminal/data/expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto",
+    "--spec",
+    "4",
+    "--spec-min-p",
+    "0.5",
+    "--mtp",
+    "/root/models-qwen38/mtp/rt",
+    "--max-context",
+    "32768",
+    "--kv",
+    "int8"
+  ],
+  "cwd": "/root/dev/Strata-v0242",
+  "tokenizer": "/root/models-qwen38/packs/q2_0/tokenizer",
+  "model_name": "qwen3.8-flash-next-q2_0",
+  "log": "/root/qwen38/server-mtp.log",
+  "lib_dirs": [
+    "/usr/local/cuda-12.9/bin",
+    "/usr/local/cuda-12.9/lib64"
+  ],
+  "port": 8095,
+  "gpu": [
+    0,
+    1
+  ],
+  "gpus_asked": true,
+  "layer_split": "auto",
+  "host": "127.0.0.1",
+  "api_key": "x",
+  "open_browser": false,
+  "drafting": "mtp",
+  "parallel": 1,
+  "draft_vocab": "cyrillic"
+}

@@ -1,0 +1,36 @@
+p10240 6333 309.1 needle True gpu0 sm=53% pwr=119W clk=1755 rx=689 tx=88 t=75 | gpu1 sm=43% pwr=108W clk=1780 rx=758 tx=87 t=52 | cpu=7%
+p10240 18917 532.6 needle True gpu0 sm=65% pwr=139W clk=1617 rx=834 tx=152 t=79 | gpu1 sm=60% pwr=132W clk=1709 rx=773 tx=96 t=57 | cpu=6%
+p10240 27805 585.9 needle True gpu0 sm=72% pwr=154W clk=1620 rx=791 tx=137 t=83 | gpu1 sm=64% pwr=133W clk=1733 rx=998 tx=114 t=61 | cpu=6%
+p10240 decode [43.8, 60.3]
+p6144 6332 295.6 needle True gpu0 sm=52% pwr=126W clk=1745 rx=646 tx=78 t=76 | gpu1 sm=43% pwr=108W clk=1791 rx=727 tx=93 t=53 | cpu=12%
+p6144 18918 495.4 needle True gpu0 sm=74% pwr=146W clk=1624 rx=1093 tx=166 t=80 | gpu1 sm=74% pwr=113W clk=1746 rx=1125 tx=133 t=57 | cpu=9%
+p6144 27807 526.6 needle True gpu0 sm=78% pwr=149W clk=1611 rx=1312 tx=152 t=83 | gpu1 sm=81% pwr=140W clk=1721 rx=1302 tx=153 t=59 | cpu=6%
+p6144 decode [43.2, 58.8]
+lean_t1k 6333 316.4 needle True gpu0 sm=41% pwr=127W clk=1749 rx=590 tx=72 t=77 | gpu1 sm=47% pwr=100W clk=1783 rx=768 tx=89 t=53 | cpu=6%
+lean_t1k 18918 476.7 needle True gpu0 sm=70% pwr=139W clk=1626 rx=977 tx=130 t=80 | gpu1 sm=69% pwr=115W clk=1713 rx=1109 tx=128 t=57 | cpu=6%
+lean_t1k 27807 553.6 needle True gpu0 sm=78% pwr=151W clk=1597 rx=1100 tx=160 t=84 | gpu1 sm=69% pwr=128W clk=1712 rx=1144 tx=134 t=60 | cpu=6%
+lean_t1k decode [43.3, 58.9]
+det_orig decode [44.3, 59.6]
+Traceback (most recent call last):
+  File "/root/qwen38/r10.py", line 22, in <module>
+    det("out_"+tag)
+    ~~~^^^^^^^^^^^^
+  File "/root/qwen38/r10.py", line 13, in det
+    m=json.load(urllib.request.urlopen(r,timeout=300))["choices"][0]["message"]; out.append((m.get("reasoning_content") or "")+"|"+(m.get("content") or ""))
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized

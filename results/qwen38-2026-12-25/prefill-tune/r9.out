@@ -1,0 +1,7 @@
+lean8k 6333 305.1 needle True gpu0 sm=44% pwr=122W clk=1769 rx=701 tx=183 t=74 | gpu1 sm=48% pwr=103W clk=1790 rx=695 tx=80 t=52 | cpu=7%
+lean8k 18918 496.8 needle True gpu0 sm=69% pwr=144W clk=1580 rx=928 tx=209 t=78 | gpu1 sm=66% pwr=129W clk=1716 rx=1044 tx=120 t=56 | cpu=9%
+lean8k 27806 550.7 needle True gpu0 sm=80% pwr=153W clk=1583 rx=1148 tx=208 t=81 | gpu1 sm=73% pwr=129W clk=1744 rx=1123 tx=131 t=60 | cpu=6%
+lean8k decode [43.6, 59.2]
+lean16k 18917 479.4 needle True gpu0 sm=67% pwr=130W clk=1633 rx=979 tx=112 t=79 | gpu1 sm=62% pwr=116W clk=1751 rx=872 tx=97 t=57 | cpu=6%
+lean16k 27806 543.7 needle True gpu0 sm=68% pwr=146W clk=1582 rx=737 tx=86 t=82 | gpu1 sm=60% pwr=128W clk=1672 rx=747 tx=88 t=62 | cpu=6%
+lean16k decode [43.3, 57.8]

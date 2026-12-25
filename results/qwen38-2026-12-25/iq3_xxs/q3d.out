@@ -1,0 +1,5 @@
+## q3_c262_14k ['9641 MiB', '9545 MiB']
+q3_c262_14k {"p": 19274, "cached": 0, "n": 300, "ttft": 58.7, "pf": 328.4, "tg": 43.7} needle True gpu0 sm=55% pwr=127W clk=1748 rx=819 tx=122 t=76 | gpu1 sm=80% pwr=119W clk=1774 rx=1165 tx=130 t=56 | cpu=15%
+q3_c262_14k   след. реплика {"p": 19603, "cached": 19573, "n": 250, "ttft": 0.69, "pf": 43.4, "tg": 50.5}
+q3_c262_14k {"p": 225083, "cached": 0, "n": 300, "ttft": 458.59, "pf": 490.8, "tg": 40.6} needle True gpu0 sm=64% pwr=141W clk=1623 rx=963 tx=150 t=86 | gpu1 sm=97% pwr=136W clk=1717 rx=1589 tx=185 t=64 | cpu=7%
+q3_c262_14k   след. реплика {"p": 225414, "cached": 225076, "n": 250, "ttft": 3.18, "pf": 106.3, "tg": 43.8}

@@ -1,0 +1,3 @@
+share_auto 6333 300.3 needle True gpu0 sm=46% pwr=113W clk=1737 rx=511 tx=130 t=72 | gpu1 sm=46% pwr=97W clk=1796 rx=324 tx=81 t=51 | cpu=21%
+share_auto 18917 355.3 needle True gpu0 sm=73% pwr=120W clk=1650 rx=803 tx=96 t=74 | gpu1 sm=71% pwr=107W clk=1703 rx=745 tx=90 t=54 | cpu=6%
+share_auto decode [43.3, 60.0, 55.9]

@@ -1,0 +1,9 @@
+## c131_int8 ['9619 MiB', '9521 MiB']
+c131_int8 {"p": 7735, "cached": 0, "n": 300, "ttft": 22.88, "pf": 338.0, "tg": 54.7} needle True gpu0 sm=60% pwr=126W clk=1717 rx=665 tx=68 t=70 | gpu1 sm=54% pwr=120W clk=1791 rx=520 tx=72 t=52 | cpu=19%
+c131_int8   след. реплика {"p": 8064, "cached": 8034, "n": 250, "ttft": 0.49, "pf": 61.6, "tg": 64.8}
+c131_int8 {"p": 28107, "cached": 0, "n": 300, "ttft": 47.47, "pf": 592.1, "tg": 55.4} needle True gpu0 sm=75% pwr=150W clk=1610 rx=921 tx=158 t=77 | gpu1 sm=72% pwr=142W clk=1701 rx=846 tx=99 t=59 | cpu=13%
+c131_int8   след. реплика {"p": 28436, "cached": 28406, "n": 250, "ttft": 0.51, "pf": 59.3, "tg": 52.5}
+c131_int8 {"p": 56772, "cached": 0, "n": 300, "ttft": 84.84, "pf": 669.1, "tg": 56.4} needle True gpu0 sm=83% pwr=163W clk=1537 rx=926 tx=186 t=86 | gpu1 sm=73% pwr=147W clk=1686 rx=1070 tx=126 t=64 | cpu=10%
+c131_int8   след. реплика {"p": 57101, "cached": 57071, "n": 250, "ttft": 0.54, "pf": 55.5, "tg": 55.5}
+c131_int8 {"p": 128717, "cached": 0, "n": 300, "ttft": 187.92, "pf": 685.0, "tg": 51.3} needle True gpu0 sm=92% pwr=164W clk=1409 rx=1004 tx=166 t=91 | gpu1 sm=72% pwr=149W clk=1675 rx=1088 tx=131 t=66 | cpu=8%
+c131_int8   след. реплика {"p": 129046, "cached": 129016, "n": 250, "ttft": 0.6, "pf": 49.7, "tg": 51.5}

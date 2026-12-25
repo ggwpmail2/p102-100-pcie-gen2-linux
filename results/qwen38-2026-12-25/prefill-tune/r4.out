@@ -1,0 +1,28 @@
+c16 6331 281.0 needle True gpu0 sm=36% pwr=111W clk=1797 rx=614 tx=97 t=68 | gpu1 sm=62% pwr=106W clk=1791 rx=932 tx=106 t=50 | cpu=7%
+c16 18918 458.1 needle True gpu0 sm=46% pwr=123W clk=1715 rx=649 tx=77 t=73 | gpu1 sm=70% pwr=127W clk=1697 rx=1087 tx=126 t=57 | cpu=6%
+c16 27806 484.5 needle True gpu0 sm=54% pwr=126W clk=1620 rx=716 tx=106 t=78 | gpu1 sm=74% pwr=134W clk=1729 rx=1171 tx=155 t=63 | cpu=6%
+Traceback (most recent call last):
+  File "/root/qwen38/r4.py", line 4, in <module>
+    run("c16",t,{"--prefill":"auto:16384","--prefill-pipe":"8000"},sizes=Z)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/qwen38/pf.py", line 56, in run
+    d=post(q,160); dec.append(round(d["timings"]["predicted_per_second"],1)); s=d["choices"][0]["message"]["content"]
+  File "/root/qwen38/pf.py", line 14, in post
+    return json.loads(urllib.request.urlopen(r,timeout=1200).read())
+                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable

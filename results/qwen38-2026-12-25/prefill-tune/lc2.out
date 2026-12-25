@@ -1,0 +1,10 @@
+## c131_kvram ['9621 MiB', '9525 MiB']
+c131_kvram {"p": 7733, "cached": 0, "n": 300, "ttft": 22.75, "pf": 340.0, "tg": 55.0} needle True gpu0 sm=56% pwr=141W clk=1690 rx=626 tx=101 t=82 | gpu1 sm=56% pwr=122W clk=1789 rx=614 tx=75 t=57 | cpu=19%
+c131_kvram   след. реплика {"p": 8061, "cached": 8032, "n": 250, "ttft": 0.47, "pf": 62.3, "tg": 60.1}
+c131_kvram {"p": 116436, "cached": 0, "n": 300, "ttft": 174.08, "pf": 668.9, "tg": 44.6} needle True gpu0 sm=92% pwr=164W clk=1442 rx=1039 tx=175 t=91 | gpu1 sm=76% pwr=142W clk=1675 rx=1044 tx=125 t=67 | cpu=9%
+c131_kvram   след. реплика {"p": 116765, "cached": 116735, "n": 250, "ttft": 0.62, "pf": 48.2, "tg": 52.6}
+## c131_s23 ['9621 MiB', '9523 MiB']
+c131_s23 {"p": 7738, "cached": 0, "n": 300, "ttft": 23.19, "pf": 333.7, "tg": 57.6} needle True gpu0 sm=53% pwr=125W clk=1691 rx=462 tx=67 t=75 | gpu1 sm=58% pwr=118W clk=1788 rx=790 tx=98 t=55 | cpu=18%
+c131_s23   след. реплика {"p": 8067, "cached": 8037, "n": 250, "ttft": 0.51, "pf": 58.7, "tg": 57.9}
+c131_s23 {"p": 116383, "cached": 0, "n": 300, "ttft": 153.93, "pf": 756.1, "tg": 47.4} needle True gpu0 sm=89% pwr=164W clk=1505 rx=996 tx=172 t=91 | gpu1 sm=91% pwr=162W clk=1655 rx=1370 tx=169 t=70 | cpu=9%
+c131_s23   след. реплика {"p": 116712, "cached": 116682, "n": 250, "ttft": 0.61, "pf": 49.5, "tg": 51.2}
