@@ -1,7 +1,7 @@
 # Swift 1.5 Qwen3.8-27B (dense, GSQ-RCO IQ3_S) on 2 × P102-100: llama.cpp layer vs tensor split
 
-Date: 2026-12-24. Host `192.168.1.131` (2 × P102-100 10 GB, both PCIe Gen2 x4,
-200 W power limit), LXC 100 (`192.168.1.107`), same bench harness as the
+Date: 2026-12-24. The test host (2 × P102-100 10 GB, both PCIe Gen2 x4,
+200 W power limit), LXC 100, same bench harness as the
 2026-12-23 dual-GPU runs.
 
 ## Setup
@@ -20,7 +20,7 @@ Date: 2026-12-24. Host `192.168.1.131` (2 × P102-100 10 GB, both PCIe Gen2 x4,
   **layer** (`--split-mode layer`), tensor runs add `-sm tensor`.
   llama.cpp logs `Flash Attention over K/V rows not supported, set to disabled`
   (layer 3), so the run uses its fallback attention path.
-- Bench: `scripts/p102_bench2.py <label> 8088 3450 27500` — 3,958 / 31,243-token
+- Bench: `bench/p102_bench2.py <label> 8088 3450 27500` — 3,958 / 31,243-token
   prompts, decode 200 tokens at temp 0.7.
 
 ### Warm-up caveat (memory clock)
@@ -65,9 +65,9 @@ decode-heavy use.
 
 ## Raw JSON
 
-- [`p102_bench2_swift_iq3s_layer_2026-12-24.json`](p102_bench2_swift_iq3s_layer_2026-12-24.json)
-- [`p102_bench2_swift_iq3s_mtp_layer_2026-12-24.json`](p102_bench2_swift_iq3s_mtp_layer_2026-12-24.json)
-- [`p102_bench2_swift_iq3s_tensor_2026-12-24.json`](p102_bench2_swift_iq3s_tensor_2026-12-24.json)
+- [`p102_bench2_swift_iq3s_layer_2026-12-24.json`](raw/p102_bench2_swift_iq3s_layer_2026-12-24.json)
+- [`p102_bench2_swift_iq3s_mtp_layer_2026-12-24.json`](raw/p102_bench2_swift_iq3s_mtp_layer_2026-12-24.json)
+- [`p102_bench2_swift_iq3s_tensor_2026-12-24.json`](raw/p102_bench2_swift_iq3s_tensor_2026-12-24.json)
 
 ## Notes
 

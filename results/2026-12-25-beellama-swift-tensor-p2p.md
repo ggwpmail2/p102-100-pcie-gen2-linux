@@ -27,4 +27,4 @@ tensor примерно на 7–10% по prefill и ~4–5% по decode, но �
 Температура в прогоне: GPU0 дошёл до 90 °C к концу, GPU1 69 °C; часовые
 частоты 5508 МГц, троттлинга slowdown (93 °C) не было.
 
-JSON: [`p102_bench2_beellama_tensor_p2p_2026-12-25.json`](p102_bench2_beellama_tensor_p2p_2026-12-25.json).
+JSON: [`p102_bench2_beellama_tensor_p2p_2026-12-25.json`](raw/p102_bench2_beellama_tensor_p2p_2026-12-25.json).

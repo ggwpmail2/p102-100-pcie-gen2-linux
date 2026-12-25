@@ -25,8 +25,8 @@ Only the PCIe link speed differs:
   0 for prefill scenarios, `enable_thinking: false`)
 - VRAM at ready: 9.8/10.2 GB used (`weights 2.97 GiB`, `KV 32768 int8`,
   free headroom 383 MiB), host RAM ~22/29 GB used (14 GB host experts pinned)
-- Raw results: [`p102_bench2_gen1_2026-12-22.json`](p102_bench2_gen1_2026-12-22.json), [`p102_bench2_gen2_2026-12-22.json`](p102_bench2_gen2_2026-12-22.json), warm-up run with smaller prompts:
-  [`p102_bench_warmup_gen2_2026-12-22.json`](p102_bench_warmup_gen2_2026-12-22.json)
+- Raw results: [`p102_bench2_gen1_2026-12-22.json`](raw/p102_bench2_gen1_2026-12-22.json), [`p102_bench2_gen2_2026-12-22.json`](raw/p102_bench2_gen2_2026-12-22.json), warm-up run with smaller prompts:
+  [`p102_bench_warmup_gen2_2026-12-22.json`](raw/p102_bench_warmup_gen2_2026-12-22.json)
 
 ## Results (matched prompts)
 
@@ -58,7 +58,7 @@ consistent with the matched run.
 # Gen2 state (p102gen2.service enabled) or Gen1 state (disabled + reboot)
 cat /sys/bus/pci/devices/0000:03:00.0/current_link_speed
 # start ninfer-serve with the flags above on 127.0.0.1:8090, then:
-python3 scripts/p102_bench2.py gen2 8090 3450 27500
+python3 bench/p102_bench2.py gen2 8090 3450 27500
 ```
 
 The benchmark script uses fixed random seeds and sends the same prompts in

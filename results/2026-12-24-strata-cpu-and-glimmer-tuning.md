@@ -1,6 +1,6 @@
 # Strata CPU engagement and Muse Glimmer tuning on 2×P102-100 (2026-12-24)
 
-Host `192.168.1.131`, LXC 100, 2 × P102-100 10 GB (sm_61, PCIe Gen2 x4, 200 W cap),
+The test host, LXC 100, 2 × P102-100 10 GB (sm_61, PCIe Gen2 x4, 200 W cap),
 CPU Xeon E5-2666 v3 (10 physical / 20 logical). Model for Glimmer:
 `Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS.gguf` (11.76 GiB) + optional
 `dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf` (1.84 GB), engine
@@ -63,7 +63,7 @@ Raw JSONs:
 behaviour seen elsewhere); after the 4k prompt decode returned to 12.2 t/s.
 
 Tested and stopped (not completed): `draft-k 7`, `--host-selector 0`,
-`GLIMMER_KV_SPLITS_T1/T16=16` — sweep was stopped at the user's request after
+`GLIMMER_KV_SPLITS_T1/T16=16` — sweep was stopped after
 the draft result.
 
 ### Why prefill is far below vLLM (Strata ~121 t/s vs vLLM ~636–1425 t/s)
