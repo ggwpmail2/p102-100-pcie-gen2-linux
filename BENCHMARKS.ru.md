@@ -44,8 +44,8 @@
 | [llama.cpp 1e98336](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) | GSQ-RCO IQ3_XXS | -ncmoe 24 | Gen1 x4 | 145 | 143 | 23.3 | 22.6 | 21.1 |
 | [llama.cpp 1e98336](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) | GSQ-RCO IQ3_XXS | -ncmoe 24 | Gen2 x4 | 253 | 234 | **24.5** | **24.1** | **22.3** |
 | [llama.cpp 1e98336](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) | GSQ-RCO IQ3_XXS | -cmoe | Gen2 x4 | 167 | 164 | 18.5 | 18.1 | 17.4 |
-| [ninfer 2026-12-14.2](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md) | UD-Q4_K_M | --expert-residency host, MTP | Gen1 x4 | 205 | 474 | 5.3 | 6.6 | 6.8 |
-| [ninfer 2026-12-14.2](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md) | UD-Q4_K_M | --expert-residency host, MTP | Gen2 x4 | **318** | **610** | 8.4 | 9.6 | 9.0 |
+| [ninfer 2026-12-14.2](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md) | UD-Q4_K_M | experts in RAM, MTP | Gen1 x4 | 205 | 474 | 5.3 | 6.6 | 6.8 |
+| [ninfer 2026-12-14.2](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md) | UD-Q4_K_M | experts in RAM, MTP | Gen2 x4 | **318** | **610** | 8.4 | 9.6 | 9.0 |
 | [strata-q4-lite 0.1.79](results/2026-12-22-strata-compact-gen2.md) | Strata Compact | MTP, 28% experts in RAM | Gen2 x4 | 43.6 | 47.3 | 5.0 | 5.3 | 3.8 |
 
 ## Swift 1.5 Qwen3.8-27B, две карты
@@ -64,20 +64,20 @@
 
 ## Muse Glimmer 1.5 30B, две карты
 
-Плотная модель. Для чата и агентов берите `-tp 2`, для длинных холодных запросов — `-pp 2`. NInfer-all с `--tensor-parallel-prompt-partials int8` даёт 381–400 t/s prefill на среднем запросе.
+Плотная модель. Для чата и агентов берите `-tp 2`, для длинных холодных запросов — `-pp 2`. NInfer-all с `--tensor-parallel-prompt-partials int8` даёт 381–400 t/s prefill на среднем запросе; веса делили через `--tensor-split 45,55`.
 
 | Движок | Квант | Настройка | P2P | Prefill 2.4k | Prefill 15k | Decode, короткий | Decode 2.4k | Decode 15k |
 |---|---|---|---|---:|---:|---:|---:|---:|
 | [vLLM Pascal 0.32](results/2026-12-25-vllm-ninfer-p2p.md) | INT4 | -tp 2 | да | 446 | 393 | **33.3** | **31.2** | **22.8** |
 | [vLLM Pascal 0.32](results/2026-12-25-vllm-ninfer-p2p.md) | INT4 | -tp 2 | – | 400 | 355 | 32.7 | 30.6 | 22.5 |
 | [vLLM Pascal 0.32](results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md) | INT4 | -pp 2 | – | **641** | **638** | 22.0 | 20.8 | 16.5 |
-| [NInfer-all 2026-12-24.4](results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md) | GSQ-RCO IQ3_XXS | --tensor-split 45,55, host transport, DFlash2 | – | 327 | 340 | 13.2 | 13.6 | 12.3 |
-| [NInfer-all 2026-12-24.4](results/2026-12-25-vllm-ninfer-p2p.md) | GSQ-RCO IQ3_XXS | --tensor-split 45,55, peer-write transport, DFlash2 | да | 271 | 254 | 12.9 | 12.3 | 11.4 |
-| [Strata v0.2.42 + sm_61 patch](results/2026-12-25-strata-v0242-bench.md) | GSQ-RCO IQ3_XXS | GLIMMER_DISABLE_IQ_REPACK=1 | – | 114 | 103 | 12.6 | 12.0 | 11.3 |
+| [NInfer-all 2026-12-24.4](results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md) | GSQ-RCO IQ3_XXS | TP, host transport, DFlash2 | – | 327 | 340 | 13.2 | 13.6 | 12.3 |
+| [NInfer-all 2026-12-24.4](results/2026-12-25-vllm-ninfer-p2p.md) | GSQ-RCO IQ3_XXS | TP, peer-write transport, DFlash2 | да | 271 | 254 | 12.9 | 12.3 | 11.4 |
+| [Strata v0.2.42 + sm_61 patch](results/2026-12-25-strata-v0242-bench.md) | GSQ-RCO IQ3_XXS | IQ repack off | – | 114 | 103 | 12.6 | 12.0 | 11.3 |
 
 ## Qwen3.8-Flash-Next, две карты
 
-Самая большая модель здесь: около 60–70% экспертов лежат в оперативной памяти и идут через PCIe. Decode у Q2_0 — диапазон по двум тестовым запросам.
+Самая большая модель здесь: около 60–70% экспертов лежат в оперативной памяти и идут через PCIe. Decode у Q2_0 — диапазон по двум тестовым запросам. IQ3_XXS проверяли на запросах длиннее: 7,7k и 27k.
 
 | Движок | Квант | Настройка | P2P | Prefill 6.3k | Prefill 19k | Decode, короткий | Decode 6.3k | Decode 19k |
 |---|---|---|---|---:|---:|---:|---:|---:|
