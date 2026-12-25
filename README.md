@@ -156,6 +156,19 @@ Q4S DP4A prefill is opt-in (`STRATA_Q4S_PREFILL_DP4A=1`) and not bit-exact
 (int8 activations per 64). Details and raw JSON:
 [`results/2026-12-24-strata-sm61-turbo-q4sdp4a.md`](results/2026-12-24-strata-sm61-turbo-q4sdp4a.md).
 
+**Strata v0.2.42 on sm_61 (2026-12-25):** upstream `Niko1221/Strata` updated to
+**v0.2.42 / engine 0.1.94** in `/root/dev/Strata-v0242`; the sm_61 turbo +
+Q4S DP4A patch (prefill DP4A, hc_q8 MMQ, GDN/QSA SIMT) was ported to the new
+tree (3-way merge with upstream RTX30 i8, FP8-prequant and HIP paths) and both
+q4_lite (`strata`, Qwen4 Compact) and flash_next (`strata-glimmer`, Muse
+Glimmer) targets rebuilt for `sm_61`. Same-session A/B against the old binaries:
+Qwen4-35B-A3B Compact decode **46.4/49.0/45.5 → 59.1/61.3/62.5 t/s**
+(short/4k/32k, +25–37%), prefill 428.1→436.5 / 751.2→754.9 t/s (unchanged);
+Muse-Glimmer 1.5 30B IQ3_XXS decode 12.6/11.9/11.3 → 12.6/12.0/11.3 t/s,
+prefill 113.0→113.7 / 102.6→103.1 t/s (unchanged). Reports and raw JSON:
+[`results/2026-12-25-strata-v0242-sm61.md`](results/2026-12-25-strata-v0242-sm61.md),
+[`results/2026-12-25-strata-v0242-bench.md`](results/2026-12-25-strata-v0242-bench.md).
+
 **vLLM for Pascal (2026-12-24, 2×P102):** `MattImmesoete/pascal-compatible-vllm`
 v0.32 (`pascal_gguf`, CUDA 12.4 build, PP=2). Qwen4-35B-A3B:
 `UD-Q4_K_XL` — 31/35 experts/layer, prefill 1.62k **68 t/s**, decode
