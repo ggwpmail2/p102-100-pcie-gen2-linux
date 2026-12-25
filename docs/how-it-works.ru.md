@@ -63,10 +63,10 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph off [Без P2P]
+    subgraph S1["Без P2P"]
         A1[Карта 0] --> R[Оперативная память] --> B1[Карта 1]
     end
-    subgraph on [С P2P]
+    subgraph S2["С P2P"]
         A2[Карта 0] <--> B2[Карта 1]
     end
 ```

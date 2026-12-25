@@ -53,17 +53,16 @@ T = {
         "title": "Benchmarks",
         "intro": "All speeds are tokens per second, higher is better. **Prefill** is how fast the "
         "model reads your prompt; it sets the wait before the first token. **Decode** is how fast it "
-        "writes the answer. Bold marks the best value in each table column.",
+        "writes the answer. Bold marks the best value in each table column. Click an engine name to open the detailed report.",
         "toc": "Contents",
         "chart": "Engines compared on two cards",
         "alt": "Bar chart: prefill and decode speed of each engine on two P102-100 cards",
         "cards": {1: "one card", 2: "two cards"},
-        "head": ["Engine", "Quant", "Setup", "P2P", "Prefill {m}", "Prefill {l}", "Decode short", "Decode {m}", "Decode {l}", "Source"],
+        "head": ["Engine", "Quant", "Setup", "P2P", "Prefill {m}", "Prefill {l}", "Decode short", "Decode {m}", "Decode {l}"],
         "link": "Link",
-        "report": "report",
         "long": "Long context (two cards)",
         "long_intro": "Cold prompt, nothing cached.",
-        "long_head": ["Model", "Quant", "Engine", "Setup", "Context", "Prompt", "Prefill", "First token", "Decode", "Source"],
+        "long_head": ["Model", "Quant", "Engine", "Setup", "Context", "Prompt", "Prefill", "First token", "Decode"],
         "sec": "s",
         "gen": "What Gen2 changes",
         "gen_intro": "Same card, model and prompts. Only the link speed differs. One P102-100, Qwen4-35B-A3B, part of the experts in host RAM.",
@@ -101,17 +100,16 @@ T = {
         "title": "Результаты тестов",
         "intro": "Все скорости в токенах в секунду, больше — лучше. **Prefill** — как быстро модель читает "
         "ваш запрос, от него зависит ожидание первого токена. **Decode** — как быстро она пишет ответ. "
-        "Жирным выделено лучшее значение в столбце.",
+        "Жирным выделено лучшее значение в столбце. По клику на движок открывается подробный отчёт.",
         "toc": "Содержание",
         "chart": "Сравнение движков на двух картах",
         "alt": "Диаграмма: скорость prefill и decode разных движков на двух P102-100",
         "cards": {1: "одна карта", 2: "две карты"},
-        "head": ["Движок", "Квант", "Настройка", "P2P", "Prefill {m}", "Prefill {l}", "Decode, короткий", "Decode {m}", "Decode {l}", "Источник"],
+        "head": ["Движок", "Квант", "Настройка", "P2P", "Prefill {m}", "Prefill {l}", "Decode, короткий", "Decode {m}", "Decode {l}"],
         "link": "Шина",
-        "report": "отчёт",
         "long": "Длинный контекст (две карты)",
         "long_intro": "Холодный запрос, в кеше ничего нет.",
-        "long_head": ["Модель", "Квант", "Движок", "Настройка", "Контекст", "Запрос", "Prefill", "Первый токен", "Decode", "Источник"],
+        "long_head": ["Модель", "Квант", "Движок", "Настройка", "Контекст", "Запрос", "Prefill", "Первый токен", "Decode"],
         "sec": "с",
         "gen": "Что даёт Gen2",
         "gen_intro": "Та же карта, модель и запросы, отличается только скорость шины. Одна P102-100, Qwen4-35B-A3B, часть экспертов в оперативной памяти.",
@@ -170,8 +168,8 @@ def anchor(text):
     return "".join(c for c in text.lower() if c.isalnum() or c in " -_").replace(" ", "-")
 
 
-def src(path, t):
-    return f"[{t['report']}](results/{path})"
+def src(r):
+    return f"[{r['engine']}](results/{r['report']})"
 
 
 def change(a, b):
@@ -195,12 +193,11 @@ def model_table(runs, t):
         head[3] = t["link"]
     rows = []
     for r in runs:
-        cells = [r["engine"], r["quant"], r["config"]]
+        cells = [src(r), r["quant"], r["config"]]
         cells.append(r["link"] if gen1 else t["yes"] if r["p2p"] else t["no"])
         for c in cols:
             s = num(r[c])
             cells.append(f"**{s}**" if r[c] is not None and r[c] == best.get(c) else s)
-        cells.append(src(r["report"], t))
         rows.append(cells)
     return table(head, rows, right=range(4, 9))
 
@@ -245,7 +242,7 @@ def markdown(lang):
                     body = t["notes"][model] + "\n\n" + body
                 sections.append((f"{model}, {t['cards'][cards]}", body))
     long_rows = [
-        [r["model"], r["quant"], r["engine"], r["config"], r["context"], tokens(r["prompt"]), num(r["prefill"]), f"{r['ttft_s']} {t['sec']}", num(r["decode"]), src(r["report"], t)]
+        [r["model"], r["quant"], src(r), r["config"], r["context"], tokens(r["prompt"]), num(r["prefill"]), f"{r['ttft_s']} {t['sec']}", num(r["decode"])]
         for r in DATA["long_context"]
     ]
     sections.append((t["long"], t["long_intro"] + "\n\n" + table(t["long_head"], long_rows, right=range(4, 9))))

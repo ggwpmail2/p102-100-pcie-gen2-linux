@@ -2,7 +2,7 @@
 
 [Русский](BENCHMARKS.ru.md) · [README](README.md)
 
-All speeds are tokens per second, higher is better. **Prefill** is how fast the model reads your prompt; it sets the wait before the first token. **Decode** is how fast it writes the answer. Bold marks the best value in each table column.
+All speeds are tokens per second, higher is better. **Prefill** is how fast the model reads your prompt; it sets the wait before the first token. **Decode** is how fast it writes the answer. Bold marks the best value in each table column. Click an engine name to open the detailed report.
 
 ## Engines compared on two cards
 
@@ -27,76 +27,76 @@ All speeds are tokens per second, higher is better. **Prefill** is how fast the 
 
 llama.cpp reads prompts fastest; patched Strata writes fastest. With vLLM all 256 experts per layer do not fit in 2×10 GB, which is why it lags. vLLM was tested on a 1.6k prompt instead of 4k; its 471 t/s needs a warm page cache, a cold run gave 200.
 
-| Engine | Quant | Setup | P2P | Prefill 4.0k | Prefill 31k | Decode short | Decode 4.0k | Decode 31k | Source |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| llama.cpp 1e98336 | GSQ-RCO IQ3_XXS | layer split, all on GPU | – | **1200** | **959** | 50.1 | 48.2 | 41.4 | [report](results/2026-12-23-dual-p102-2gpu.md) |
-| Strata v0.2.42 + sm_61 patch | Strata Compact | layer split, MTP, all on GPU | – | 436 | 755 | **59.1** | **61.3** | **62.5** | [report](results/2026-12-25-strata-v0242-bench.md) |
-| Strata v0.2.30 + sm_61 patch | Strata Compact | layer split, MTP, all on GPU | – | 466 | 801 | 49.7 | 49.3 | 47.9 | [report](results/2026-12-24-strata-sm61-turbo-q4sdp4a.md) |
-| Strata v0.2.30 | Strata Compact | layer split, MTP, all on GPU | – | 294 | 485 | 49.4 | 49.5 | 49.1 | [report](results/2026-12-23-strata-compact-2gpu.md) |
-| ninfer 2026-12-14.2 | UD-Q4_K_M | 2 stages, 8 GB experts in RAM, MTP | – | 440 | 787 | 14.5 | 19.7 | 21.1 | [report](results/2026-12-23-dual-p102-2gpu.md) |
-| vLLM Pascal 0.32 | UD-IQ3_XXS | -pp 2, warm page cache | on | 471 | – | 17.5 | 19.5 | – | [report](results/2026-12-25-qwen4-strata-vllm-p2p.md) |
-| vLLM Pascal 0.32 | UD-Q4_K_XL | -pp 2, experts streamed | – | 68.0 | – | – | 2.7 | – | [report](results/2026-12-24-vllm-pascal-qwen4-muse.md) |
+| Engine | Quant | Setup | P2P | Prefill 4.0k | Prefill 31k | Decode short | Decode 4.0k | Decode 31k |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| [llama.cpp 1e98336](results/2026-12-23-dual-p102-2gpu.md) | GSQ-RCO IQ3_XXS | layer split, all on GPU | – | **1200** | **959** | 50.1 | 48.2 | 41.4 |
+| [Strata v0.2.42 + sm_61 patch](results/2026-12-25-strata-v0242-bench.md) | Strata Compact | layer split, MTP, all on GPU | – | 436 | 755 | **59.1** | **61.3** | **62.5** |
+| [Strata v0.2.30 + sm_61 patch](results/2026-12-24-strata-sm61-turbo-q4sdp4a.md) | Strata Compact | layer split, MTP, all on GPU | – | 466 | 801 | 49.7 | 49.3 | 47.9 |
+| [Strata v0.2.30](results/2026-12-23-strata-compact-2gpu.md) | Strata Compact | layer split, MTP, all on GPU | – | 294 | 485 | 49.4 | 49.5 | 49.1 |
+| [ninfer 2026-12-14.2](results/2026-12-23-dual-p102-2gpu.md) | UD-Q4_K_M | 2 stages, 8 GB experts in RAM, MTP | – | 440 | 787 | 14.5 | 19.7 | 21.1 |
+| [vLLM Pascal 0.32](results/2026-12-25-qwen4-strata-vllm-p2p.md) | UD-IQ3_XXS | -pp 2, warm page cache | on | 471 | – | 17.5 | 19.5 | – |
+| [vLLM Pascal 0.32](results/2026-12-24-vllm-pascal-qwen4-muse.md) | UD-Q4_K_XL | -pp 2, experts streamed | – | 68.0 | – | – | 2.7 | – |
 
 ## Qwen4-35B-A3B, one card
 
-| Engine | Quant | Setup | Link | Prefill 4.0k | Prefill 31k | Decode short | Decode 4.0k | Decode 31k | Source |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| llama.cpp 1e98336 | GSQ-RCO IQ3_XXS | -ncmoe 24 | Gen1 x4 | 145 | 143 | 23.3 | 22.6 | 21.1 | [report](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) |
-| llama.cpp 1e98336 | GSQ-RCO IQ3_XXS | -ncmoe 24 | Gen2 x4 | 253 | 234 | **24.5** | **24.1** | **22.3** | [report](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) |
-| llama.cpp 1e98336 | GSQ-RCO IQ3_XXS | -cmoe | Gen2 x4 | 167 | 164 | 18.5 | 18.1 | 17.4 | [report](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) |
-| ninfer 2026-12-14.2 | UD-Q4_K_M | --expert-residency host, MTP | Gen1 x4 | 205 | 474 | 5.3 | 6.6 | 6.8 | [report](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md) |
-| ninfer 2026-12-14.2 | UD-Q4_K_M | --expert-residency host, MTP | Gen2 x4 | **318** | **610** | 8.4 | 9.6 | 9.0 | [report](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md) |
-| strata-q4-lite 0.1.79 | Strata Compact | MTP, 28% experts in RAM | Gen2 x4 | 43.6 | 47.3 | 5.0 | 5.3 | 3.8 | [report](results/2026-12-22-strata-compact-gen2.md) |
+| Engine | Quant | Setup | Link | Prefill 4.0k | Prefill 31k | Decode short | Decode 4.0k | Decode 31k |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| [llama.cpp 1e98336](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) | GSQ-RCO IQ3_XXS | -ncmoe 24 | Gen1 x4 | 145 | 143 | 23.3 | 22.6 | 21.1 |
+| [llama.cpp 1e98336](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) | GSQ-RCO IQ3_XXS | -ncmoe 24 | Gen2 x4 | 253 | 234 | **24.5** | **24.1** | **22.3** |
+| [llama.cpp 1e98336](results/2026-12-22-llama-cpp-gen1-vs-gen2.md) | GSQ-RCO IQ3_XXS | -cmoe | Gen2 x4 | 167 | 164 | 18.5 | 18.1 | 17.4 |
+| [ninfer 2026-12-14.2](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md) | UD-Q4_K_M | --expert-residency host, MTP | Gen1 x4 | 205 | 474 | 5.3 | 6.6 | 6.8 |
+| [ninfer 2026-12-14.2](results/2026-12-22-qwen4-q4-gen1-vs-gen2.md) | UD-Q4_K_M | --expert-residency host, MTP | Gen2 x4 | **318** | **610** | 8.4 | 9.6 | 9.0 |
+| [strata-q4-lite 0.1.79](results/2026-12-22-strata-compact-gen2.md) | Strata Compact | MTP, 28% experts in RAM | Gen2 x4 | 43.6 | 47.3 | 5.0 | 5.3 | 3.8 |
 
 ## Swift 1.5 Qwen3.8-27B, two cards
 
 A dense model. Layer split is better for long prompts, tensor split for long answers.
 
-| Engine | Quant | Setup | P2P | Prefill 4.0k | Prefill 31k | Decode short | Decode 4.0k | Decode 31k | Source |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| llama.cpp 1e98336 | GSQ-RCO IQ3_S | layer split | – | **376** | **338** | 15.0 | 14.6 | 12.5 | [report](results/2026-12-24-swift15-27b-llamacpp.md) |
-| llama.cpp 1e98336 | GSQ-RCO IQ3_S | -sm tensor | – | 302 | 254 | 22.6 | 22.0 | **18.4** | [report](results/2026-12-24-swift15-27b-llamacpp.md) |
-| llama.cpp 1e98336 | GSQ-RCO IQ3_S | -sm tensor | on | 326 | 261 | **23.0** | **22.3** | 17.5 | [report](results/2026-12-25-llamacpp-swift-tensor-p2p.md) |
-| beellama.cpp 1cef3bf | GSQ-RCO IQ3_S | layer split | – | 312 | 261 | 14.1 | 13.7 | 11.9 | [report](results/2026-12-24-beellama-swift15-27b.md) |
-| beellama.cpp 1cef3bf | GSQ-RCO IQ3_S | layer split, MTP n=1 | – | 229 | 166 | 20.2 | 19.6 | 16.3 | [report](results/2026-12-24-beellama-swift15-27b.md) |
-| beellama.cpp 1cef3bf | GSQ-RCO IQ3_S | -sm tensor | – | 278 | 234 | 21.6 | 21.0 | 17.6 | [report](results/2026-12-24-beellama-swift15-27b.md) |
-| beellama.cpp 1cef3bf | GSQ-RCO IQ3_S | -sm tensor | on | 295 | 244 | 21.8 | 21.1 | 17.8 | [report](results/2026-12-25-beellama-swift-tensor-p2p.md) |
+| Engine | Quant | Setup | P2P | Prefill 4.0k | Prefill 31k | Decode short | Decode 4.0k | Decode 31k |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| [llama.cpp 1e98336](results/2026-12-24-swift15-27b-llamacpp.md) | GSQ-RCO IQ3_S | layer split | – | **376** | **338** | 15.0 | 14.6 | 12.5 |
+| [llama.cpp 1e98336](results/2026-12-24-swift15-27b-llamacpp.md) | GSQ-RCO IQ3_S | -sm tensor | – | 302 | 254 | 22.6 | 22.0 | **18.4** |
+| [llama.cpp 1e98336](results/2026-12-25-llamacpp-swift-tensor-p2p.md) | GSQ-RCO IQ3_S | -sm tensor | on | 326 | 261 | **23.0** | **22.3** | 17.5 |
+| [beellama.cpp 1cef3bf](results/2026-12-24-beellama-swift15-27b.md) | GSQ-RCO IQ3_S | layer split | – | 312 | 261 | 14.1 | 13.7 | 11.9 |
+| [beellama.cpp 1cef3bf](results/2026-12-24-beellama-swift15-27b.md) | GSQ-RCO IQ3_S | layer split, MTP n=1 | – | 229 | 166 | 20.2 | 19.6 | 16.3 |
+| [beellama.cpp 1cef3bf](results/2026-12-24-beellama-swift15-27b.md) | GSQ-RCO IQ3_S | -sm tensor | – | 278 | 234 | 21.6 | 21.0 | 17.6 |
+| [beellama.cpp 1cef3bf](results/2026-12-25-beellama-swift-tensor-p2p.md) | GSQ-RCO IQ3_S | -sm tensor | on | 295 | 244 | 21.8 | 21.1 | 17.8 |
 
 ## Muse Glimmer 1.5 30B, two cards
 
 A dense model. Use `-tp 2` for chat and agents, `-pp 2` for long cold prompts. NInfer-all reaches 381-400 t/s prefill on the medium prompt with `--tensor-parallel-prompt-partials int8`.
 
-| Engine | Quant | Setup | P2P | Prefill 2.4k | Prefill 15k | Decode short | Decode 2.4k | Decode 15k | Source |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| vLLM Pascal 0.32 | INT4 | -tp 2 | on | 446 | 393 | **33.3** | **31.2** | **22.8** | [report](results/2026-12-25-vllm-ninfer-p2p.md) |
-| vLLM Pascal 0.32 | INT4 | -tp 2 | – | 400 | 355 | 32.7 | 30.6 | 22.5 | [report](results/2026-12-25-vllm-ninfer-p2p.md) |
-| vLLM Pascal 0.32 | INT4 | -pp 2 | – | **641** | **638** | 22.0 | 20.8 | 16.5 | [report](results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md) |
-| NInfer-all 2026-12-24.4 | GSQ-RCO IQ3_XXS | --tensor-split 45,55, host transport, DFlash2 | – | 327 | 340 | 13.2 | 13.6 | 12.3 | [report](results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md) |
-| NInfer-all 2026-12-24.4 | GSQ-RCO IQ3_XXS | --tensor-split 45,55, peer-write transport, DFlash2 | on | 271 | 254 | 12.9 | 12.3 | 11.4 | [report](results/2026-12-25-vllm-ninfer-p2p.md) |
-| Strata v0.2.42 + sm_61 patch | GSQ-RCO IQ3_XXS | GLIMMER_DISABLE_IQ_REPACK=1 | – | 114 | 103 | 12.6 | 12.0 | 11.3 | [report](results/2026-12-25-strata-v0242-bench.md) |
+| Engine | Quant | Setup | P2P | Prefill 2.4k | Prefill 15k | Decode short | Decode 2.4k | Decode 15k |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| [vLLM Pascal 0.32](results/2026-12-25-vllm-ninfer-p2p.md) | INT4 | -tp 2 | on | 446 | 393 | **33.3** | **31.2** | **22.8** |
+| [vLLM Pascal 0.32](results/2026-12-25-vllm-ninfer-p2p.md) | INT4 | -tp 2 | – | 400 | 355 | 32.7 | 30.6 | 22.5 |
+| [vLLM Pascal 0.32](results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md) | INT4 | -pp 2 | – | **641** | **638** | 22.0 | 20.8 | 16.5 |
+| [NInfer-all 2026-12-24.4](results/2026-12-24-muse-glimmer-ninfer-vs-vllm-p102.md) | GSQ-RCO IQ3_XXS | --tensor-split 45,55, host transport, DFlash2 | – | 327 | 340 | 13.2 | 13.6 | 12.3 |
+| [NInfer-all 2026-12-24.4](results/2026-12-25-vllm-ninfer-p2p.md) | GSQ-RCO IQ3_XXS | --tensor-split 45,55, peer-write transport, DFlash2 | on | 271 | 254 | 12.9 | 12.3 | 11.4 |
+| [Strata v0.2.42 + sm_61 patch](results/2026-12-25-strata-v0242-bench.md) | GSQ-RCO IQ3_XXS | GLIMMER_DISABLE_IQ_REPACK=1 | – | 114 | 103 | 12.6 | 12.0 | 11.3 |
 
 ## Qwen3.8-Flash-Next, two cards
 
 The largest model here: about 60-70% of its experts stay in host RAM and stream over PCIe. Q2_0 decode is a range over two test prompts.
 
-| Engine | Quant | Setup | P2P | Prefill 6.3k | Prefill 19k | Decode short | Decode 6.3k | Decode 19k | Source |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| Strata v0.2.42 + sm_61 patch | GSQ-RCO Q2_0 | ctx 32k, MTP, layer split | – | **328** | **541** | 44–59 | – | – | [report](results/qwen38-2026-12-25/REPORT.md) |
-| Strata v0.2.42 + sm_61 patch | GSQ-RCO IQ3_XXS | ctx 32k, MTP, layer split | – | 274 | 523 | – | 49.8 | 51.7 | [report](results/qwen38-2026-12-25/REPORT.md) |
+| Engine | Quant | Setup | P2P | Prefill 6.3k | Prefill 19k | Decode short | Decode 6.3k | Decode 19k |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | GSQ-RCO Q2_0 | ctx 32k, MTP, layer split | – | **328** | **541** | 44–59 | – | – |
+| [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | GSQ-RCO IQ3_XXS | ctx 32k, MTP, layer split | – | 274 | 523 | – | 49.8 | 51.7 |
 
 ## Long context (two cards)
 
 Cold prompt, nothing cached.
 
-| Model | Quant | Engine | Setup | Context | Prompt | Prefill | First token | Decode | Source |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| Qwen4-35B-A3B | Strata Compact | Strata v0.2.30 + sm_61 patch | --prefill 8192 | 131k | 127k | 809 | 157 s | 46.6 | [report](results/2026-12-24-strata-sm61-turbo-q4sdp4a.md) |
-| Qwen4-35B-A3B | Strata Compact | Strata v0.2.30 | --prefill 8192 | 131k | 127k | 370 | 344 s | 47.8 | [report](results/2026-12-23-strata-compact-2gpu-128k.md) |
-| Qwen4-35B-A3B | Strata Compact | Strata v0.2.30 | --prefill 4096 | 131k | 127k | 315 | 404 s | 44.1 | [report](results/2026-12-23-strata-compact-2gpu-128k.md) |
-| Qwen3.8-Flash-Next | GSQ-RCO Q2_0 | Strata v0.2.42 + sm_61 patch | layer_split 23 | 131k | 116k | 756 | 154 s | 47.4 | [report](results/qwen38-2026-12-25/REPORT.md) |
-| Qwen3.8-Flash-Next | GSQ-RCO Q2_0 | Strata v0.2.42 + sm_61 patch | layer_split auto | 131k | 129k | 685 | 188 s | 51.3 | [report](results/qwen38-2026-12-25/REPORT.md) |
-| Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | Strata v0.2.42 + sm_61 patch | layer_split 25 | 131k | 113k | 741 | 152 s | 43.5 | [report](results/qwen38-2026-12-25/REPORT.md) |
-| Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | Strata v0.2.42 + sm_61 patch | layer_split 27 | 262k | 215k | 682 | 316 s | 35.8 | [report](results/qwen38-2026-12-25/REPORT.md) |
+| Model | Quant | Engine | Setup | Context | Prompt | Prefill | First token | Decode |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| Qwen4-35B-A3B | Strata Compact | [Strata v0.2.30 + sm_61 patch](results/2026-12-24-strata-sm61-turbo-q4sdp4a.md) | --prefill 8192 | 131k | 127k | 809 | 157 s | 46.6 |
+| Qwen4-35B-A3B | Strata Compact | [Strata v0.2.30](results/2026-12-23-strata-compact-2gpu-128k.md) | --prefill 8192 | 131k | 127k | 370 | 344 s | 47.8 |
+| Qwen4-35B-A3B | Strata Compact | [Strata v0.2.30](results/2026-12-23-strata-compact-2gpu-128k.md) | --prefill 4096 | 131k | 127k | 315 | 404 s | 44.1 |
+| Qwen3.8-Flash-Next | GSQ-RCO Q2_0 | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split 23 | 131k | 116k | 756 | 154 s | 47.4 |
+| Qwen3.8-Flash-Next | GSQ-RCO Q2_0 | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split auto | 131k | 129k | 685 | 188 s | 51.3 |
+| Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split 25 | 131k | 113k | 741 | 152 s | 43.5 |
+| Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split 27 | 262k | 215k | 682 | 316 s | 35.8 |
 
 ## What Gen2 changes
 

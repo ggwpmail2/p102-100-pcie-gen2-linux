@@ -63,10 +63,10 @@ With tensor parallelism both cards compute a part of every layer and swap result
 
 ```mermaid
 flowchart LR
-    subgraph off [Without P2P]
+    subgraph S1["Without P2P"]
         A1[Card 0] --> R[System RAM] --> B1[Card 1]
     end
-    subgraph on [With P2P]
+    subgraph S2["With P2P"]
         A2[Card 0] <--> B2[Card 1]
     end
 ```
