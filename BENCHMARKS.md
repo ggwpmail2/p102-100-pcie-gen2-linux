@@ -82,7 +82,8 @@ The largest model here: about 60-70% of its experts stay in host RAM and stream 
 | Engine | Quant | Setup | P2P | Prefill 6.3k | Prefill 19k | Decode short | Decode 6.3k | Decode 19k |
 |---|---|---|---|---:|---:|---:|---:|---:|
 | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | GSQ-RCO Q2_0 | ctx 32k, MTP, layer split | – | **328** | **541** | 44–59 | – | – |
-| [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | GSQ-RCO IQ3_XXS | ctx 32k, MTP, layer split | – | 274 | 523 | – | 49.8 | 51.7 |
+| [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | GSQ-RCO IQ3_XXS | ctx 32k, MTP, layer split | – | 274 | 523 | – | 49.8 | **51.7** |
+| [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | Swift 1.5 GSQ-RCO IQ3_S | ctx 32k, MTP, layer split | – | 283 | 477 | – | **50.5** | 46.4 |
 
 ## Long context (two cards)
 
@@ -96,6 +97,7 @@ Cold prompt, nothing cached.
 | Qwen3.8-Flash-Next | GSQ-RCO Q2_0 | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split 23 | 131k | 116k | 756 | 154 s | 47.4 |
 | Qwen3.8-Flash-Next | GSQ-RCO Q2_0 | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split auto | 131k | 129k | 685 | 188 s | 51.3 |
 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split 25 | 131k | 113k | 741 | 152 s | 43.5 |
+| Qwen3.8-Flash-Next | Swift 1.5 GSQ-RCO IQ3_S | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split 25 | 131k | 113k | 655 | 172 s | 36.5 |
 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | [Strata v0.2.42 + sm_61 patch](results/qwen38-2026-12-25/REPORT.md) | layer_split 27 | 262k | 215k | 682 | 316 s | 35.8 |
 
 ## What Gen2 changes

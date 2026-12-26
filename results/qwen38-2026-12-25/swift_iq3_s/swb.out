@@ -1,0 +1,12 @@
+## swb_s25 ['9663 MiB', '9569 MiB']
+swb_s25 {"p": 37696, "cached": 0, "n": 300, "ttft": 73.04, "pf": 516.1, "tg": 39.7} needle True gpu0 sm=71% pwr=144W clk=1657 rx=1074 tx=172 t=79 | gpu1 sm=75% pwr=127W clk=1728 rx=1152 tx=137 t=58 | cpu=13%
+swb_s25   след. реплика {"p": 38027, "cached": 37689, "n": 250, "ttft": 3.83, "pf": 88.2, "tg": 46.9}
+DONE 25 195
+## swb_s23 ['9661 MiB', '9565 MiB']
+swb_s23 {"p": 37695, "cached": 0, "n": 300, "ttft": 82.37, "pf": 457.6, "tg": 42.2} needle True gpu0 sm=62% pwr=141W clk=1720 rx=891 tx=134 t=78 | gpu1 sm=81% pwr=134W clk=1726 rx=1182 tx=140 t=60 | cpu=13%
+swb_s23   след. реплика {"p": 38026, "cached": 37688, "n": 250, "ttft": 2.92, "pf": 115.9, "tg": 46.2}
+DONE 23 204
+## swb_s27 ['9665 MiB', '9571 MiB']
+swb_s27 {"p": 37694, "cached": 0, "n": 300, "ttft": 73.34, "pf": 514.0, "tg": 39.2} needle True gpu0 sm=75% pwr=153W clk=1646 rx=1162 tx=162 t=79 | gpu1 sm=68% pwr=126W clk=1710 rx=1037 tx=119 t=57 | cpu=13%
+swb_s27   след. реплика {"p": 38023, "cached": 37993, "n": 250, "ttft": 0.7, "pf": 42.8, "tg": 49.1}
+DONE 27 193

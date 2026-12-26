@@ -1,0 +1,13 @@
+MEM before Mem:           58368          38       58207           0         122       58329 | Swap:           2048           0        2048 |  oom_kill 0
+## sw_32k ['9667 MiB', '9571 MiB']
+sw_32k {"p": 2513, "cached": 0, "n": 300, "ttft": 17.89, "pf": 140.5, "tg": 48.3} needle True gpu0 sm=58% pwr=114W clk=1742 rx=681 tx=168 t=64 | gpu1 sm=64% pwr=98W clk=1827 rx=691 tx=156 t=48 | cpu=29%
+sw_32k   след. реплика {"p": 2842, "cached": 2812, "n": 250, "ttft": 0.63, "pf": 47.3, "tg": 48.3}
+sw_32k {"p": 9537, "cached": 0, "n": 300, "ttft": 33.71, "pf": 282.9, "tg": 50.5} needle True gpu0 sm=57% pwr=116W clk=1779 rx=793 tx=99 t=68 | gpu1 sm=58% pwr=103W clk=1728 rx=777 tx=89 t=51 | cpu=17%
+sw_32k   след. реплика {"p": 9866, "cached": 9836, "n": 250, "ttft": 0.69, "pf": 43.5, "tg": 48.4}
+sw_32k {"p": 26050, "cached": 0, "n": 300, "ttft": 54.64, "pf": 476.8, "tg": 46.4} needle True gpu0 sm=66% pwr=137W clk=1665 rx=1017 tx=140 t=74 | gpu1 sm=65% pwr=124W clk=1712 rx=970 tx=146 t=55 | cpu=14%
+sw_32k   след. реплика {"p": 26381, "cached": 26043, "n": 250, "ttft": 2.58, "pf": 131.0, "tg": 45.3}
+MEM sw_32k Mem:           58368       53436        2810        2297        4418        4931 | Swap:           2048           0        2047 |  oom_kill 0
+## sw_131k ['9663 MiB', '9569 MiB']
+sw_131k {"p": 112800, "cached": 0, "n": 300, "ttft": 172.26, "pf": 654.8, "tg": 36.5} needle True gpu0 sm=86% pwr=162W clk=1614 rx=1277 tx=185 t=85 | gpu1 sm=88% pwr=139W clk=1703 rx=1404 tx=163 t=62 | cpu=10%
+sw_131k   след. реплика {"p": 113129, "cached": 113099, "n": 250, "ttft": 0.72, "pf": 41.8, "tg": 44.4}
+MEM sw_131k Mem:           58368       53137        2939        2207        4498        5230 | Swap:           2048           0        2047 |  oom_kill 0

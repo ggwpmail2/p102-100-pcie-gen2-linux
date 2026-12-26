@@ -27,3 +27,4 @@ muse-2x-ninfer-peerwrite,Muse Glimmer 1.5 30B,GSQ-RCO IQ3_XXS,NInfer-all 2026-12
 muse-2x-strata,Muse Glimmer 1.5 30B,GSQ-RCO IQ3_XXS,Strata v0.2.42 + sm_61 patch,2,Gen2 x4,False,IQ repack off,2257,113.7,15259,103.1,12.6,12.0,11.3,2026-12-25-strata-v0242-bench.md
 qwen38fn-2x-q2,Qwen3.8-Flash-Next,GSQ-RCO Q2_0,Strata v0.2.42 + sm_61 patch,2,Gen2 x4,False,"ctx 32k, MTP, layer split",6300,328,18900,541,44–59,,,qwen38-2026-12-25/REPORT.md
 qwen38fn-2x-iq3,Qwen3.8-Flash-Next,GSQ-RCO IQ3_XXS,Strata v0.2.42 + sm_61 patch,2,Gen2 x4,False,"ctx 32k, MTP, layer split",7700,274,26700,523,,49.8,51.7,qwen38-2026-12-25/REPORT.md
+qwen38fn-2x-swift-iq3s,Qwen3.8-Flash-Next,Swift 1.5 GSQ-RCO IQ3_S,Strata v0.2.42 + sm_61 patch,2,Gen2 x4,False,"ctx 32k, MTP, layer split",9537,283,26050,477,,50.5,46.4,qwen38-2026-12-25/REPORT.md
